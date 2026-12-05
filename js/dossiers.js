@@ -98,25 +98,35 @@
   }
 
   function render(id) {
-    const c = byId[id] || DATA;
+    const c = byId[id] || DATA.at(0);
     currentId = c.id;
     const G = GROUPS[c.group];
     const wanted = c.poster === 'recherche';
     const num = 'AC-' + String(c.n).padStart(2, '0');
-     const portraits = Array.isArray(c.portrait) ? c.portrait : (c.portrait ? [c.portrait] : []);
-    let portrait = silhouette();
-    if (portraits.length > 1) {
+    let portrait = '';
+    if (Array.isArray(c.portrait) && c.portrait.length) {
+      const slides = c.portrait.map((item, idx) => {
+        const src = Array.isArray(item) ? item.at(0) : item;
+        const tome = Array.isArray(item) ? item.at(1) : 1;
+        return '<div class="slide-item' + (idx === 0 ? ' is-active' : '') + '"' + tomeAttr(tome) + '>' +
+          '<button type="button" class="poster-img" data-zoom="' + src + '" data-caption="' + esc(c.name) + '">' +
+            '<img src="' + src + '" alt="Portrait de ' + esc(c.name) + '">' +
+          '</button>' +
+        '</div>';
+      }).join('');
       portrait = '<div class="portrait-slider" data-idx="0">' +
-        portraits.map((src, i) =>
-          '<button type="button" class="poster-img slide-item ' + (i === 0 ? 'is-active' : '') + '" data-zoom="' + esc(src) + '" data-caption="' + esc(c.name) + '">' +
-            '<img src="' + esc(src) + '" alt="Portrait de ' + esc(c.name) + '">' +
-          '</button>'
-        ).join('') +
-        '<button type="button" class="slider-btn prev">‹</button>' +
-        '<button type="button" class="slider-btn next">›</button>' +
+        slides +
+        (c.portrait.length > 1
+          ? '<button type="button" class="slider-btn prev" aria-label="Portrait précédent">‹</button>' +
+            '<button type="button" class="slider-btn next" aria-label="Portrait suivant">›</button>'
+          : '') +
       '</div>';
-    } else if (portraits.length === 1) {
-      portrait = '<button type="button" class="poster-img" data-zoom="' + esc(portraits[0]) + '" data-caption="' + esc(c.name) + '"><img src="' + esc(portraits[0]) + '" alt="Portrait de ' + esc(c.name) + '"></button>';
+    } else if (c.portrait) {
+      portrait = '<button type="button" class="poster-img" data-zoom="' + c.portrait + '" data-caption="' + esc(c.name) + '">' +
+        '<img src="' + c.portrait + '" alt="Portrait de ' + esc(c.name) + '">' +
+      '</button>';
+    } else {
+      portrait = silhouette();
     }
 
     const hasStar = c.ident.some(r => String(r[1]).includes('*'));
@@ -161,7 +171,11 @@
       '</button>';
     }).join('');
 
-    const time = c.parcours.map(e => '<li' + tomeAttr(e[2]) + '>' + (e ? '<span class="label">' + esc(e) + '</span>' : '') + '<p>' + esc(e[1]) + '</p></li>').join('');
+    const time = (c.parcours || []).map(function (p) {
+      const texte = Array.isArray(p) ? (p[1] || p || '') : String(p || '');
+      const tome = Array.isArray(p) ? (p[2] || 1) : 1;
+      return '<li' + tomeAttr(tome) + '><p>' + esc(texte) + '</p></li>';
+    }).join('');
 
     const pieces = c.pieces.filter(p => DOCS[p]).map(p =>
       '<div class="piece-wrap"' + tomeAttr(DOCS[p].tome) + '><button type="button" class="piece" data-doc="' + p + '"><span class="piece-icon" aria-hidden="true"></span><span>' + esc(DOCS[p].title) + '</span></button></div>').join('');

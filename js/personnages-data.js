@@ -144,7 +144,7 @@ window.PERSONNAGES = [
 "radio": [],
 "portrait": [
 "assets/portraits/Anne2.jpg",
-"assets/portraits/Anne XII siecle.jpg",
+["assets/portraits/Anne XII siecle.jpg", 2]
 ]
 },
 {
@@ -387,17 +387,31 @@ window.PERSONNAGES = [
 "pieces": [
 "bulletin-julien"
 ],
-"illus": [],
-"radio": [
-{
-"type": "visage",
-"zone": "Pommette",
-"date": "Septembre 1135",
-"desc": "Cicatrice de lice au-dessus de la pommette.",
-"tome": 2
-}
-],
-"portrait": "assets/portraits/julien.jpg"
+"illus": [
+      [
+        "assets/scenes/JulienMarie.jpg",
+        "Premier baiser, Je te promets",
+        1
+      ],
+      [
+        "assets/scenes/Julien combat.jpg",
+        "Julien entre dans la lice",
+        2
+      ]
+    ],
+    "radio": [
+      {
+        "type": "visage",
+        "zone": "Pommette",
+        "date": "Septembre 1135",
+        "desc": "Cicatrice de lice au-dessus de la pommette.",
+        "tome": 2
+      }
+    ],
+	"portrait": [
+"assets/portraits/julien.jpg",
+["assets/portraits/julien armure portrait.jpg", 2]
+]
 },
 {
 "id": "elise",
@@ -682,7 +696,10 @@ window.PERSONNAGES = [
 "pieces": [],
 "illus": [],
 "radio": [],
-"portrait": "assets/portraits/maxime.jpg",
+"portrait": [
+"assets/portraits/MaximeXXI.jpg",
+"assets/portraits/Maxime.jpg",
+],
 "link": [
 "objets.html",
 "Voir ses inventions"
@@ -794,7 +811,10 @@ window.PERSONNAGES = [
 ]
 ],
 "radio": [],
-"portrait": "assets/portraits/Pierre.jpg"
+"portrait": [
+"assets/portraits/Pierre.jpg",
+"assets/portraits/Pierre marchand.jpg",
+],
 },
 {
 "id": "lea",
@@ -1270,7 +1290,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/ernest.jpg"
 },
 {
 "id": "isabelle",
@@ -2154,7 +2175,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Margueritedeperigueux.jpg"
 },
 {
 "id": "geraud",
@@ -2484,7 +2506,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Marguerite portrait.jpg"
 },
 {
 "id": "adelin",
@@ -2721,8 +2744,14 @@ window.PERSONNAGES = [
 ]
 ],
 "pieces": [],
-"illus": [],
-"radio": []
+"illus": [
+[
+"assets/scenes/messe.jpg",
+"La messe du Père Etienne"
+]
+],
+"radio": [],
+"portrait": "assets/portraits/Pereetienne.jpg"
 },
 {
 "id": "marie-lavandiere",
@@ -2808,7 +2837,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Mamanmarie.jpg"
 },
 {
 "id": "jean",
@@ -2880,7 +2910,8 @@ window.PERSONNAGES = [
 1
 ]
 ],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/papamarie.jpg"
 },
 {
 "id": "jeanne",
@@ -2962,7 +2993,11 @@ window.PERSONNAGES = [
 1
 ]
 ],
-"radio": []
+"radio": [],
+"portrait": [
+"assets/portraits/Jeanneportrait.jpg",
+"assets/portraits/jeanncrayon.jpg"
+]
 },
 {
 "id": "alienor",
@@ -3307,15 +3342,70 @@ window.PERSONNAGES = [
     ["elegarde", "Protégée d'", 5]
   ],
   "pieces": [],
-  "illus": [],
+  "illus": [
+  [
+        "assets/scenes/mathildeetmarie.jpg",
+        "Mathilde et Marie",
+        3
+      ],
+  [
+  "assets/scenes/mathildeetbernard .jpg",
+  "Mathilde et son époux, Bernard",
+  5
+  ]
+  ],
   "radio": [],
   "portrait": [ 
   "assets/portraits/Mathilde.jpg",
-  "assets/portraits/Mathilde agée.jpg",
-  "assets/portraits/Mathilde bourgeoise.jpg",
-  "assets/portraits/Mathilde paysane.jpg"
-  ],
+["assets/portraits/Mathilde paysane.jpg", 5],
+["assets/portraits/Mathilde bourgeoise.jpg", 5],
+ ["assets/portraits/Mathilde agée.jpg", 5],
+    ],
 },
+{
+    "id": "bernard",
+    "n": 36,
+    "name": "Bernard « l'Ours »",
+    "group": "jullian",
+    "min": 5,
+    "initial": "B",
+    "role": "Valet d'écurie, maître palefrenier et homme de confiance de Dame Élégarde",
+    "poster": "signalement",
+    "ident": [
+      ["Nom", "Bernard · Bernard Faure dit l'Ours*", 5],
+      ["Naissance", "1110 · décédé d'épuisement en 1172 à 62 ans", 5],
+      ["Origine", "Périgueux (faubourgs du Puy-Saint-Front)", 5],
+      ["Statut", "Valet d'écurie, maître palefrenier et homme de confiance de Dame Élégarde · Époux de Mathilde et patriarche bâtisseur des Jullian", 5]
+    ],
+    "physique": [
+      ["Colosse d'une puissance brute monumentale (1m86), torse de bûcheron et épaules larges comme des portes de grange. Cheveux noirs épais coupés court, barbe drue en broussaille, mains gigantesques comme des battoirs capables de fendre un madrier ou de bercer un nouveau-né avec une délicatesse infinie. Usé par les labeurs, son dos se voûte prématurément vers soixante ans.", 5]
+    ],
+    "perso": [
+      ["D'une bonté viscérale, patient, loyal jusqu'à la mort et profondément humble. Conscient de la supériorité intellectuelle de sa femme Mathilde, il accepte d'être le bras protecteur et l'enclume du clan. Méfiant envers les chiffres arabes qu'il redoute comme des runes de sorciers, il apporte à la maison Jullian son ancrage terrien et sa bonhomie protectrice.", 5]
+    ],
+    "parcours": [
+      ["", "Palefrenier de confiance de Dame Élégarde, Bernard accueille Mathilde à l'Hôtel en 1136 et s'éprend d'elle. Il l'épouse dès qu'elle obtient la franchise bourgeoise, reconnaissant l'enfant Joullan comme son propre fils. Il construit le mobilier, fortifie les portes de chêne contre les assauts de Boson de Talleyrand et forge les harnais des tanneries de sa fille Lily. Rongé par les séquelles des hivers et une toux d'usure, il s'éteint paisiblement en 1172, entouré de ses quatorze enfants et petits-enfants rassasiés d'or et de pain blanc.", 5]
+    ],
+    "rel": [
+      ["mathilde", "Époux de", 5],
+      ["joullan", "Père adoptif de", 5]
+    ],
+    "pieces": [],
+    "illus": [
+	[
+        "assets/scenes/rencontremathilde.jpg",
+        "La première rencontre au lavoir",
+        5
+      ],
+      [
+        "assets/scenes/Danse joyeuse.jpg",
+        "Dans l'écurie",
+        5
+      ]
+	],
+    "radio": [],
+    "portrait": "assets/portraits/bernard.jpg"
+  },
 {
 "id": "joullan",
 "n": 37,
@@ -3395,7 +3485,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Joulan.jpg"
 },
 {
 "id": "guilhema",
@@ -3450,7 +3541,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/guilhema.jpg"
 },
 {
 "id": "lily",
@@ -3526,7 +3618,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Lily.jpg"
 },
 {
 "id": "peyre",
@@ -3581,7 +3674,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/peyrel'ancien.jpg"
 },
 {
 "id": "guilhem",
@@ -3636,7 +3730,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Guilhem.jpg"
 },
 {
 "id": "marie-du-moulin",
@@ -3691,7 +3786,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/mariedumoulin.jpg"
 },
 {
 "id": "peir",
@@ -4426,8 +4522,14 @@ window.PERSONNAGES = [
 ]
 ],
 "pieces": [],
-"illus": [],
-"radio": []
+"illus": [,
+[
+"assets/scenes/interrogatoire.jpg",
+"Interrogé par les agents Chronos"
+]
+],
+"radio": [],
+"portrait": "assets/portraits/Ismael.jpg"
 },
 {
 "id": "clara",
@@ -4482,7 +4584,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Clara.jpg"
 },
 {
 "id": "lucas",
