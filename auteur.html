@@ -11,6 +11,61 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Oswald:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
+  <style>
+  .guestbook-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+    align-items: start;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 860px) {
+    .guestbook-grid { grid-template-columns: 1fr; }
+  }
+  .gb-form { display: grid; gap: 1rem; }
+  .gb-field { display: grid; gap: 0.35rem; }
+  .gb-field input,
+  .gb-field textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--on-surface);
+    background: var(--paper-high);
+    border: 1px solid var(--outline-variant);
+    border-radius: 0.45rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .gb-field input:focus,
+  .gb-field textarea:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+  }
+  .gb-status {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--tertiary);
+    font-weight: 600;
+  }
+  .gb-list { display: grid; gap: 1rem; }
+  .gb-msg { padding: 1.2rem 1.4rem; }
+  .gb-msg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.45rem;
+  }
+  .gb-msg-author { font-weight: 700; color: var(--on-surface); }
+  .gb-msg-date { font-size: 0.78rem; color: var(--on-surface-variant); }
+  .gb-msg-text { margin: 0; color: var(--on-surface); }
+  .gb-reply {
+    margin-top: 0.85rem;
+    padding: 0.65rem 0.9rem;
+    background: rgba(140, 74, 22, 0.08);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+  }
+</style>
 </head>
 <body>
   <main>
@@ -81,10 +136,94 @@
         </div>
       </div>
     </section>
+	<section class="section" id="livre-dor" aria-labelledby="gb-title" style="padding-top:0;scroll-margin-top:var(--header-h)">
+      <div class="container">
+        <span class="label gold reveal">Livre d'or</span>
+        <h2 id="gb-title" class="section-title reveal">Laisser un mot à <em>l'auteur</em></h2>
+        <p class="lead reveal">Une impression de lecture, une question sur le XII<sup>e</sup> siècle ou un encouragement ? Tous les messages sont relus avant publication.</p>
+
+        <div class="guestbook-grid">
+<form class="card gb-form reveal" id="gb-form">
+            <div class="gb-field">
+              <label class="label" for="gb-name">Prénom ou pseudo</label>
+              <input id="gb-name" name="name" type="text" required maxlength="60" placeholder="Ex. Camille">
+            </div>
+            <div class="gb-field">
+              <label class="label" for="gb-tome">Tome lu (facultatif)</label>
+              <input id="gb-tome" name="tome" type="text" maxlength="60" placeholder="Ex. Exil 1135 · Tome 1">
+            </div>
+            <div class="gb-field">
+              <label class="label" for="gb-message">Votre message</label>
+              <textarea id="gb-message" name="message" rows="4" required maxlength="1000" placeholder="Votre avis, sans spoiler si possible…"></textarea>
+            </div>
+            <!-- Champ invisible anti-robots -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <button type="submit" class="btn">Envoyer le message</button>
+            <p class="gb-status" id="gb-status" hidden></p>
+          </form>
+
+          <div class="gb-list reveal" id="gb-list"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkjw1h0S8WrFOrZ0TMLP8MTTI442iQZ_aPQNetC5TyC-PyykblGTOOcVM1CmxNhA1Q/exec";
+
+      const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const list = document.getElementById('gb-list');
+
+      async function loadMessages() {
+        list.innerHTML = '<p class="gb-msg-date">Chargement des messages…</p>';
+        try {
+          const res = await fetch(SCRIPT_URL);
+          const messages = await res.json();
+          if (!messages.length) {
+            list.innerHTML = '<p class="gb-msg-date">Soyez le premier à laisser un mot !</p>';
+            return;
+          }
+          list.innerHTML = messages.map(m =>
+            '<article class="card gb-msg">' +
+              '<div class="gb-msg-head">' +
+                '<span class="gb-msg-author">' + esc(m.name) + (m.tome ? ' <small class="label cyan">· ' + esc(m.tome) + '</small>' : '') + '</span>' +
+                '<span class="gb-msg-date">' + esc(m.date) + '</span>' +
+              '</div>' +
+              '<p class="gb-msg-text">' + esc(m.text) + '</p>' +
+              (m.reply ? '<div class="gb-reply"><strong class="label gold">Réponse de Nicolas :</strong> ' + esc(m.reply) + '</div>' : '') +
+            '</article>'
+          ).join('');
+        } catch (err) {
+          list.innerHTML = '<p class="gb-msg-date">Impossible de charger les messages pour le moment.</p>';
+        }
+      }
+
+      loadMessages();
+
+      const form = document.getElementById('gb-form');
+      const status = document.getElementById('gb-status');
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        status.hidden = false;
+        status.textContent = "Envoi en cours…";
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: new FormData(form)
+          });
+          form.reset();
+          status.textContent = "Merci ! Votre message a bien été envoyé et apparaîtra après validation.";
+        } catch (err) {
+          status.textContent = "Oups, l'envoi a échoué. Réessayez dans un instant.";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
