@@ -3150,7 +3150,10 @@ window.PERSONNAGES = [
 2
 ]
 ],
-"rel": [],
+"rel": [
+  ["alienor", "Sœur cadette d'", 2],
+  ["elise", "Amie d'", 2]
+],
 "pieces": [],
 "illus": [],
 "radio": []
