@@ -2996,7 +2996,7 @@ window.PERSONNAGES = [
 "radio": [],
 "portrait": [
 "assets/portraits/Jeanneportrait.jpg",
-"assets/portraits/jeanncrayon.jpg"
+"assets/portraits/Jeanncrayon.jpg"
 ]
 },
 {
