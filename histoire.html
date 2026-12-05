@@ -41,7 +41,7 @@
     }
     .alienor-frame {
       padding: 0.9rem;
-      background: #ebdcc9; /* Teinte parchemin plus soutenue */
+      background: #efe3c8; /* Teinte parchemin plus soutenue */
       border-radius: 14px;
       border: 1px solid #c8b19b;
       box-shadow: 0 14px 40px rgba(35, 23, 14, 0.22); /* Belle ombre d'ambiance */
@@ -51,7 +51,7 @@
       height: 500px;
       border-radius: 10px;
       overflow: hidden;
-      background: #23170e;
+      background: #efe3c8;
       box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
     }
     .alienor-frame img {
@@ -64,7 +64,7 @@
 
     /* Cadre de gauche : Grand pupitre de lecture */
     .figure-viewer {
-      background: #ebdcc9; /* Fond parchemin plus foncé */
+      background: #efe3c8; /* Fond parchemin plus foncé */
       border: 1px solid #c8b19b;
       border-radius: 14px;
       padding: 2.2rem;
@@ -146,7 +146,7 @@
 
     /* Cadre de droite : Liste des personnages */
     .figures-sidebar {
-      background: #ebdcc9;
+      background: #efe3c8;
       border: 1px solid #c8b19b;
       border-radius: 14px;
       padding: 1.2rem;
@@ -191,6 +191,28 @@
       color: #000000;
       font-weight: 800;
     }
+	.francois-note {
+  margin-top: 1.4rem;
+  padding: 1rem 1.2rem;
+  background: rgba(140, 74, 22, 0.08);
+  border-left: 3px solid #8c4a16;
+  border-radius: 0 8px 8px 0;
+}
+.francois-note .label-francois {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8c4a16;
+  margin-bottom: 0.35rem;
+}
+.francois-note p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #3d2b1c;
+}
   </style>
 </head>
 <body>
@@ -250,6 +272,10 @@
               </button>
             </div>
           </div>
+		  <div class="francois-note" id="viewerNoteBox" hidden>
+  <span class="label-francois">📹 Note de François</span>
+  <p id="viewerNote"></p>
+</div>
         </div>
 
         <!-- DROITE : Liste alphabétique simple -->
@@ -272,96 +298,134 @@
     (function () {
       const FIGURES = [
         {
-          name: "Adémar III, vicomte de Limoges",
-          dates: "Décès : 1139 (Vicomte de Limoges)",
-          tome: 2,
-          history: "Vicomte puissant, il lutte pour l'indépendance de ses terres face au duché d'Aquitaine.",
-          roman: "Il mène les troupes limousines lors de la « mêlée grande » du tournoi organisé pour Aliénor."
-        },
+  name: "Adémar III, vicomte de Limoges",
+  dates: "Naissance : v. 1050/1065 · Décès : 1139 à Cluny",
+  tome: 2,
+  history: "Vicomte de Limoges à partir de 1090 (dit le Barbu), fils d'Adémar II et d'Humberge d'Angoulême, il lutte toute sa vie pour préserver l'indépendance de ses terres face au duc d'Aquitaine, tout en affrontant l'évêque de Limoges et l'abbaye Saint-Martial pour le contrôle de la ville. Son fils unique Gui étant mort avant lui, sa fille Humberge (dite Brunissende) transmet la vicomté à la maison de Comborn. À la fin de sa vie, il se retire comme moine à l'abbaye de Cluny, où il s'éteint en 1139.",
+  roman: "Invité d'honneur à Saint-Marcel en septembre 1135, ce baron austère et aguerri mène les troupes limousines lors de la « mêlée grande » du tournoi organisé pour Aliénor d'Aquitaine. Voyant Raoul le Jeune commettre une félonie en attaquant Julien désarmé au sol, Adémar s'interpose au galop, brise sa garde et lui fracasse le genou gauche — sauvant la vie du jeune voyageur.",
+  note: "Difficile d'imaginer ce redoutable guerrier des marches limousines en robe de bure ! Pourtant, après des décennies de guerres de frontière et de querelles avec l'abbaye Saint-Martial, le vieux vicomte finit bel et bien ses jours comme simple moine à l'abbaye de Cluny, alors dirigée par Pierre le Vénérable."
+},
         {
-          name: "Aliénor d'Aquitaine",
-          dates: "Naissance : vers 1122 · Décès : 1204",
-          tome: 2,
-          history: "Duchesse d'Aquitaine, reine de France par son mariage avec Louis VII, puis reine d'Angleterre aux côtés d'Henri Plantagenêt.",
-          roman: "Une jeune fille de quatorze ans d'une beauté et d'une vivacité redoutables. Sa conversation secrète avec Élise forge son indépendance. Elle préside la cour qui arbitre le conflit entre Isabelle et Raoul."
-        },
+  name: "Aliénor d'Aquitaine",
+  dates: "Naissance : vers 1122/1124 · Décès : 1204 à Fontevraud",
+  tome: 2,
+  history: "Devenue héritière d'un immense duché à la mort de son frère puis de son père Guillaume X (1137), cette petite-fille du premier troubadour connu bouscule tous les codes du XIIe siècle. Mariée à 13–15 ans au futur Louis VII — dont l'austérité lui aurait fait dire « J'ai cru épouser un roi et non un moine » —, elle l'accompagne à la deuxième croisade (1147) avant d'obtenir l'annulation de leur union en 1152. Huit semaines plus tard, elle épouse Henri Plantagenêt et devient reine d'Angleterre (1154), bâtissant un empire de l'Écosse aux Pyrénées et donnant naissance à dix enfants, dont Richard Cœur de Lion et Jean sans Terre. Emprisonnée près de quinze ans par son mari après la révolte de leurs fils (1173), cette « grand-mère de l'Europe » retrouve le pouvoir à 67 ans, sillonne encore le continent passé 70 ans et s'éteint octogénaire en 1204. Son gisant, un livre ouvert entre les mains, repose à l'abbaye royale de Fontevraud.",
+  roman: "À 14 ans, la jeune duchesse fait halte à Saint-Marcel sur la route du Poitou. Solaire et déjà redoutable stratège, elle dissimule sa soif d'indépendance derrière un masque de piété féodale — jusqu'à sa rencontre nocturne dans le verger avec Élise, qui lui souffle l'étincelle : « Règne comme une lionne, pas comme une brebis ». Elle arbitre le conflit entre Dame Isabelle et le vicomte Raoul, puis sauve en 1136 le nouveau-né Marie en la prenant sous sa protection ducale. Pendant près d'un siècle, son destin sert de boussole secrète à la dynastie Jullian (« Aliénor est la patronne » dans le Carnet Rose) : son remariage avec Henri II ouvre l'âge d'or du commerce bordelais pour Mathilde et Lily, avant que sa petite-fille, Sœur Beatriz Jullian, ne veille la vieille reine à Fontevraud en avril 1204 pour sceller dans l'ombre de son gisant le message destiné au XXIe siècle.",
+  note: "Oubliez la « légende noire » qui a longtemps fait d’Aliénor une séductrice scandaleuse parce qu’elle a quitté le roi de France pour celui d’Angleterre, ou les récits tardifs d’une « cour d’Amazones » en croisade. Les chartes montrent surtout une femme de pouvoir itinérante, « Dame de paix » négociant trêves et alliances, qui gouvernait par ses actes et ses fidélités — et qui a survécu jusqu’à plus de 80 ans à une époque où l’espérance de vie ne dépassait guère 45 ans."
+ 
+},
         {
-          name: "Arnaud de Vitabre",
-          dates: "Décès : 1137 (Prélat de Périgueux)",
-          tome: 3,
-          history: "Prélat de Périgueux au XIIe siècle. Les prélats arbitrent souvent les conflits féodaux dans la région.",
-          roman: "Appelé par le vicomte Raoul pour présider le procès d'Isabelle, il exige que l'enfant Marie soit rendue à Guillaume et menace Isabelle de bannissement."
-        },
+  name: "Arnaud de Vitabre",
+  dates: "Évêque de Périgueux (1013 – 1036/1037)",
+  tome: 3,
+  history: "Issu de la haute noblesse régionale (souvent rattaché aux Taillefer d'Angoulême), il succède à Raoul de Scorailles et est consacré par l'archevêque de Bordeaux Seguin. Il est surtout connu dans les chartes pour avoir fondé vers 1025 l'abbaye Saint-Pierre de Cellefrouin. Au XIIe siècle, Périgueux est un évêché (l'archevêché relevant de Bordeaux), mais ses prélats exercent un immense pouvoir politique et judiciaire pour arbitrer les conflits entre seigneurs.",
+  roman: "Appelé en urgence à Périgueux par le vicomte Raoul pour présider la causa ecclesiastica d'Isabelle en 1136, ce prélat inflexible incarne la rigueur de l'institution : sourd à la détresse de la châtelaine, il exige que la petite Marie soit rendue à Guillaume et la menace du couvent à perpétuité ou du bannissement.",
+  note: "Petit clin d'œil chronologique assumé : dans la réalité, Arnaud de Vitabre a été évêque de Périgueux un siècle plus tôt, entre 1013 et 1037, et la ville dépendait de l'archevêché de Bordeaux ! Mais son nom sonnait si bien pour incarner la justice ecclésiastique périgourdine qu'il a traversé le temps jusqu'en 1136."
+},
         {
-          name: "Ebble, abbé de Tulle",
-          dates: "Abbé de 1112 à 1152",
-          tome: 3,
-          history: "Abbé bénédictin énergique issu d'une puissante famille limousine, il lance le grand chantier roman de l'abbatiale de Tulle.",
-          roman: "En 1136, il délaisse les seigneurs pour s'enfermer avec Maxime, fasciné par les calculs du « Moderne » qui modifient les plans de son église."
-        },
+  name: "Ebble, abbé de Tulle",
+  dates: "Abbé de 1112 à ~1148/1152 (mort un 8 novembre)",
+  tome: 3,
+  history: "Né Ebles de Turenne, fils du vicomte Boson Ier de Turenne, cet abbé bénédictin réformateur dans la lignée clunisienne dirige l'abbaye Saint-Martin de Tulle — dont dépendait alors le sanctuaire de Rocamadour, en plein essor. Administrateur énergique et autoritaire, il développe considérablement les biens de l'abbaye et lance le grand chantier de l'abbatiale romane. Il est inhumé à Saint-Martial de Limoges.",
+  roman: "En 1136, son autorité éclipse celle du vicomte de Tulle lui-même. Bâtisseur passionné, il accueille les voyageurs après l'épisode du pont avec Hugon et s'enferme avec Maxime devant les plans de son abbatiale, fasciné par les arcs hardis dessinés par le Moderne. Il leur remet une missive qui leur ouvre les portes des prieurés jusqu'à Limoges.",
+  note: "Détail souvent oublié : au XIIe siècle, l'abbaye de Tulle que dirigeait Ebble de Turenne contrôlait aussi le sanctuaire de Rocamadour, alors en plein essor de pèlerinage ! On comprend mieux d'où lui venaient l'ambition et les ressources pour lancer son grand chantier roman."
+},
         {
-          name: "Geoffroy de Monmouth",
-          dates: "Naissance : vers 1100 · Décès : vers 1155",
-          tome: 3,
-          history: "Évêque et chroniqueur gallois, auteur de l'Histoire des rois de Bretagne qui a popularisé la légende du roi Arthur.",
-          roman: "Julien le croise dans un cloître et lui souffle l'idée d'un portail magique, d'une Table ronde et du Graal : la légende arthurienne naît ainsi d'un paradoxe temporel."
-        },
+  name: "Geoffroy de Monmouth",
+  dates: "Naissance : v. 1095/1100 · Décès : v. 1155",
+  tome: 3,
+  history: "Clerc anglo-normand probablement d'origine bretonne ou galloise, chanoine à Oxford puis évêque de Saint-Asaph (1152), il achève vers 1136–1138 l'Historia regum Britanniae (Histoire des rois de Bretagne), ainsi que la Vita Merlini. Bien que largement légendaire, son œuvre fixe et popularise les figures du roi Arthur et de Merlin dans toute l'Europe, lançant la « matière de Bretagne ».",
+  roman: "En novembre 1135, alors que Moreau et Jean-Marc fouillent la bibliothèque de l'abbaye de Brantôme, Julien croise cet érudit curieux dans le cloître. Intrigué par les exploits du jeune homme au tournoi de Saint-Marcel, Geoffroy le questionne sur sa quête. Pour s'amuser et dissimuler le secret des Voyageurs, Julien lui souffle l'idée d'un « portail magique » transformé en Saint Graal, d'un magicien nommé Maxime, des Chevaliers de la Table Ronde et d'un chef appelé « Arthur » — donnant naissance à la légende arthurienne par un savoureux paradoxe temporel.",
+  note: "Petit repère chronologique : Geoffroy achève son Histoire des rois de Bretagne précisément entre 1136 et 1138, au moment même où nos voyageurs traversent le royaume ! C'est lui qui pose les bases du mythe d'Arthur et de Merlin en latin, bien avant que Chrétien de Troyes n'y ajoute Lancelot et la quête du Graal."
+},
         {
           name: "Guillaume X, duc d'Aquitaine",
           dates: "Naissance : 1099 · Décès : 1137",
           tome: 1,
           history: "Dernier duc d'Aquitaine de la maison de Poitiers, protecteur des troubadours, souvent en lutte contre ses vassaux récalcitrants.",
-          roman: "Le père d'Aliénor et de Pétronille, suzerain suprême de la région, redouté pour sa justice."
+          roman: "Le père d'Aliénor et de Pétronille, suzerain suprême de la région, redouté pour sa justice.",
+		 note: "Drôle d’arbre généalogique : son père, Guillaume IX, est le premier troubadour connu… et fit scandale en quittant sa femme pour Dangereuse de l’Isle-Bouchard. Pour apaiser l’affront, ils marièrent leurs enfants respectifs — faisant de Guillaume X et d’Ainor les parents d’Aliénor. Lorsque son fils Guillaume Aigret meurt en bas âge et que Guillaume X s’éteint à 38 ans sur la route de Compostelle en 1137, il confie ses filles à Louis VI le Gros : c’est cet acte de dernière volonté qui propulse Aliénor sur le trône de France." 
         },
         {
-          name: "Henri de Lausanne",
-          dates: "Décès : vers 1148",
-          tome: 3,
-          history: "Prédicateur itinérant qui rejetait le luxe de l'Église pour prôner la pauvreté évangélique ; pourchassé par Bernard de Clairvaux.",
-          roman: "Ses prêches bouleversent le Père Étienne qui, ébranlé par les révélations de Pierre sur l'avenir de l'Église, part le rejoindre à Toulouse."
-        },
+  name: "Henri de Lausanne",
+  dates: "Actif de v. 1116 à v. 1148",
+  tome: 3,
+  history: "Surnommé « Henri le Moine », cet ancien religieux devenu prédicateur itinérant est l'une des grandes figures de la dissidence médiévale (les henriciens). Il prêche une pauvreté évangélique radicale, rejetant le faste, les églises de pierre, la hiérarchie du clergé et le baptême des nourrissons. Condamné au concile de Pise en 1135, il poursuit sa prédication dans le Midi avant d'être traqué par Bernard de Clairvaux en 1145 et de mourir en prison vers 1148.",
+  roman: "Bien qu'il n'apparaisse pas physiquement, l'écho de ses prêches pour une foi pure et dépouillée bouleverse le Père Étienne en février 1136. Ébranlé par les révélations de Pierre sur le futur sombre de l'Église, le curé de Saint-Marcel quitte son village pour partir le rejoindre à Toulouse.",
+  note: "Pierre a raison de prévenir Étienne en lâchant le mot « cathares » : sans en faire partie lui-même, Henri de Lausanne prépare le terrain de la contestation religieuse en Occitanie. D'ailleurs, il vient tout juste d'être condamné au concile de Pise en 1135 — l'année même où tombent nos voyageurs !"
+},
+{
+  name: "Henri II Plantagenêt",
+  dates: "Règne : 1154 – 1189 (Roi d'Angleterre)",
+  tome: 5,
+  history: "Fils de Geoffroy V d'Anjou et de Mathilde (petite-fille de Guillaume le Conquérant), ce jeune comte d'Anjou et duc de Normandie de dix-neuf ans épouse Aliénor d'Aquitaine à Poitiers en mai 1152, huit semaines après l'annulation du mariage royal avec Louis VII. Couronné roi d'Angleterre le 19 décembre 1154, il règne sur un immense ensemble territorial allant de l'Écosse aux Pyrénées. Infatigable bâtisseur d'ordre administratif, il affronte sans relâche Louis VII, entre en conflit avec l'archevêque Thomas Becket (assassiné par quatre de ses chevaliers) et doit réprimer en 1173 la révolte de ses propres fils soutenus par Aliénor, qu'il maintient sous surveillance jusqu'à sa mort en 1189. Il repose à l'abbaye royale de Fontevraud.",
+  roman: "Dès le Tome 1, Anne prédit qu'Aliénor épousera ce souverain et bâtira avec lui un empire jusqu'aux Pyrénées, avant qu'il ne la jette au cachot pendant près de quinze ans. Dans Mathilde, les dates du Carnet Rose (« 1152 : Aliénor épouse Henri ; 1154 : Henri II devient Roi d'Angleterre ») déclenchent la fortune des Jullian : Mathilde abandonne le grain pour planter la vigne et expédier vins et cuirs vers Londres. En juin 1159, en route pour Toulouse, Henri II fait halte dans la Cité de Périgueux chez le comte Hélie Talleyrand et ignore les bourgeois du Puy-Saint-Front — déclenchant la fouille armée qui mène à l'assaut de Boson contre l'Hôtel Jullian. Son partage du pouvoir avec ses fils provoque ensuite la révolte de 1173 et l'arrestation d'Aliénor, privant les Jullian de leur « bouclier ».",
+  note: "Deux idées reçues à corriger sur Henri II : d'abord, son « empire Plantagenêt » n'était pas un État unifié et centralisé — chaque territoire gardait ses lois propres, et Henri restait officiellement le vassal du roi de France pour ses terres continentales. Ensuite, Aliénor avait d'abord envisagé d'épouser son père, Geoffroy Plantagenêt, avant la mort brutale de celui-ci en 1151 : elle se tourna finalement vers le fils, de neuf à onze ans son cadet !"
+},
         {
-          name: "Hélie V, comte de Périgord",
-          dates: "Règne : XIIe siècle (Comte de Périgord)",
-          tome: 1,
-          history: "Hélie V de Talleyrand, comte de Périgord, règne sur la province au XIIe siècle.",
-          roman: "Suzerain direct du vicomte Raoul et du baron Géraud, vers qui l'on menace de porter les différends fonciers."
-        },
+  name: "Hélie V, comte de Périgord",
+  dates: "Hélie V Rudel (v. 1083–1149) · Hélie Talleyrand (v. 1136–1205)",
+  tome: 1,
+  history: "Selon les généalogies, deux comtes de Périgord portent le numéro « Hélie V » : Hélie V Rudel (comte de 1115 à 1149), contemporain exact de Guillaume X et de Louis VI, puis Hélie V ou VI Talleyrand (comte à partir de 1166), vassal turbulent des Plantagenêts qui entre en conflit ouvert avec Richard Cœur de Lion avant de partir à la quatrième croisade et de mourir en Palestine en 1205.",
+  roman: "Suzerain direct du vicomte Raoul et du baron Géraud, il est l'autorité comtale appelée à trancher les litiges de Saint-Marcel et siège au procès ecclésiastique d'Isabelle en 1136. Quarante-cinq ans plus tard, dans Mathilde, le comte Hélie Talleyrand reçoit Henri II dans la Cité, méprise les bourgeois du Puy-Saint-Front, s'allie brièvement à eux contre Richard Cœur de Lion en 1182 et tente d'étouffer la montée des Jullian.",
+  note: "C'est un vrai casse-tête d'archiviste : il y a en fait deux « Hélie V » ! Hélie V Rudel règne à l'époque d'Exil 1135 (1115–1149), tandis que c'est Hélie Talleyrand (1136–1205) qui tient la Cité dans Mathilde face à Joullan Jullian et à Richard Cœur de Lion."
+},
         {
-          name: "Louis VI le Gros",
-          dates: "Naissance : 1081 · Décès : 1137 (Roi des Francs)",
-          tome: 1,
-          history: "Roi des Francs, grand consolidateur du domaine royal face aux féodaux insoumis.",
-          roman: "Le prêtre Étienne le cite comme roi régnant dès l'arrivée des voyageurs. Anne décrit son fils comme un être austère vivant comme un moine."
-        },
+  name: "Louis VI le Gros",
+  dates: "Naissance : 1081 · Décès : 1er août 1137 (Roi des Francs)",
+  tome: 1,
+  history: "Cinquième roi capétien (1108–1137), il fut d'abord surnommé « le Batailleur » avant d'être appelé « le Gros » à la fin de sa vie. Conseillé par l'abbé Suger de Saint-Denis, il consacre son règne à pacifier le domaine royal en matant les seigneurs brigands et en s'appuyant sur l'Église et les communes. Quelques semaines avant sa mort, il réussit son dernier coup politique : organiser le mariage de son fils Louis VII avec Aliénor d'Aquitaine.",
+  roman: "Dès les premiers jours de leur naufrage en 1135, le Père Étienne le cite comme le roi régnant, offrant à Maxime et Pierre un précieux repère pour dater leur exil. Anne prophétise ensuite que son fils sera un souverain austère et pieux « comme un moine », dont l'union avec Aliénor tournera au calvaire.",
+  note: "Ne vous fiez pas à son surnom de fin de règne : on l'appelait d'abord « le Batailleur » ! Conseillé par le brillant abbé Suger, Louis VI a passé sa vie à soumettre les seigneurs pillards autour de Paris — et il a réussi son plus beau coup politique sur son lit de mort en mariant son fils à l'héritière d'Aquitaine."
+},
+{
+  name: "Louis VII, dit le Jeune",
+  dates: "Naissance : 1120 · Décès : 18 septembre 1180 (Roi des Francs)",
+  tome: 1,
+  history: "Sixième roi capétien (1137–1180), il ne devait pas régner : il devient héritier à 11 ans lorsque son frère aîné Philippe meurt en 1131 d'une chute de cheval provoquée par un cochon errant à Paris. Marié en juillet 1137 à Aliénor d'Aquitaine, il règne d'abord sous l'influence de l'abbé Suger, encourage les chartes de franchises et traverse de graves crises avec le pape et Thibaut de Champagne (marquées par l'incendie de l'église de Vitry-en-Perthois en 1143). Premier roi capétien à conduire une croisade (1147–1149), il échoue devant Damas et se déchire avec Aliénor à Antioche. Sans héritier mâle après quinze ans de mariage, il fait annuler son union en mars 1152 — laissant Aliénor épouser Henri Plantagenêt — avant d'avoir enfin un fils, Philippe Auguste, en 1165, et de soutenir les révoltes des fils d'Henri II.",
+  roman: "Dès le Tome 1, Raoul révèle les fiançailles projetées avec Aliénor, et Anne prédit à Isabelle que ce futur roi « austère comme un moine » vivra un mariage impossible. Dans le Tome 3, les voyageurs croisent à Bourges l'effervescence des préparatifs de son union. Dans Mathilde, son règne marque la vie quotidienne du Périgord : dès Noël 1137, les crieurs aux fleurs de lys imposent édits et taxes (« on s'est couchés Aquitains, on se réveille Français »). Le Carnet Rose annonce son départ en croisade (1147) et son divorce (1152), permettant à Mathilde d'anticiper la flambée du blé puis le basculement de Périgueux vers l'Angleterre, tandis que Guillaume le Templier rapporte d'Orient l'écho de ses querelles avec Aliénor.",
+  note: "Petit rectificatif d'historien : on répète souvent que Louis VII était destiné à devenir moine avant la mort accidentelle de son frère. En réalité, aucun texte ne le prouve ! Il a simplement reçu chez les chanoines de Paris l'éducation classique des fils de la noblesse. S'il était profondément pieux — et parfois maladroit ou velléitaire —, il savait aussi tenir tête au pape et mener l'ost. Détail insolite : transféré en 1817, il est le seul roi de France antérieur à la Révolution à reposer réellement dans son tombeau à Saint-Denis."
+},
         {
-          name: "Marie de France",
-          dates: "Époque : fin du XIIe siècle",
-          tome: 4,
-          history: "Première poétesse connue écrivant en français, autrice des célèbres Lais. Son identité exacte demeure une énigme littéraire.",
-          roman: "Le secret révélé : elle n'est autre que Marie, la lavandière de Saint-Marcel amoureuse de Julien, qui couche par écrit les prophéties des voyageurs."
-        },
+  name: "Marie de France",
+  dates: "Active vers 1160 – 1200/1210",
+  tome: 4,
+  history: "Première poétesse connue à écrire en langue française (anglo-normand), elle est l'autrice des célèbres Lais (douze récits bretons dédiés sans doute à Henri II Plantagenêt), d'un recueil de plus de cent fables inspirées d'Ésope et du Purgatoire de saint Patrice. On ne sait presque rien de sa vie, sinon ce qu'elle signe à la fin de ses Fables : « Marie ai num, si sui de France ». Son style sobre et limpide donne aux héroïnes une liberté d'action rare au XIIe siècle.",
+  roman: "Le grand secret de la saga : Marie de France n'est autre que Marie, la jeune serve et lavandière de Saint-Marcel à la mémoire poétique prodigieuse. Formée par Élise aux récits et « prophéties » du futur, puis affranchie par Dame Isabelle en 1136 pour suivre Julien au XXIe siècle, elle réapparaît dans les archives étudiées par le Dr Méron sous le nom de « Marie de Périgueux » puis « Marie de France » : accueillie dans le cercle poétique d'Aliénor d'Aquitaine, elle y aurait couché par écrit des lais évoquant des prophéties et d'étranges voyages.",
+  note: "Dans ses Lais, les héros franchissent souvent une frontière invisible — une forêt, une rivière, un pont — pour basculer dans un autre monde, entre merveilleux et réalité. Et le fait qu'elle signe simplement « Marie de France », sans nom de lignage, correspondait souvent au XIIe siècle aux orphelines ou aux personnes dont l'origine restait secrète."
+},
         {
-          name: "Pétronille d'Aquitaine",
-          dates: "Naissance : vers 1125 · Décès : 1151",
-          tome: 2,
-          history: "Sœur cadette d'Aliénor, compagne de ses voyages et au centre des crises politiques de son temps.",
-          roman: "Espiègle et vive, elle se lie d'amitié avec Élise, adopte ses idées modernes et promet de donner son nom à sa future fille."
-        },
+  name: "Pétronille d'Aquitaine",
+  dates: "Naissance : vers 1125 · Décès : vers 1151",
+  tome: 2,
+  history: "Fille cadette du duc Guillaume X et d'Ainor de Châtellerault (et parfois appelée Alix), elle est confiée avec sa sœur aînée Aliénor à la protection du roi Louis VI le Gros lorsque leur père meurt en 1137 sur la route de Compostelle. Elle suit Aliénor à la cour de France et se retrouve bientôt au cœur de graves crises politiques et matrimoniales, notamment à cause de son union controversée avec le comte Raoul de Vermandois, sénéchal du roi.",
+  roman: "À huit ans lors du premier passage à Saint-Marcel, elle échappe au banquet pour surprendre Aliénor et Élise dans le verger et invite la lycéenne sur son banc pour le tournoi. De retour vers douze ans comme envoyée de son père pour ratifier le jugement contre le vicomte Raoul, elle se confie au coin du feu sur la volonté de sa mère Aénor de voir ses filles instruites comme des clercs — et promet à Élise de prénommer sa future fille « Élisabeth » en son honneur. En 1136 à Périgueux, bouleversée par le procès d'Isabelle, elle souffle à Aliénor que la châtelaine ne ment pas.",
+  note: "Voici la preuve qu'Aliénor savait déjà user de son influence dès le début de son règne : pour permettre à sa petite sœur d'épouser le puissant sénéchal Raoul de Vermandois, la jeune reine aurait pesé de tout son poids sur Louis VII — quitte à provoquer un véritable scandale politique et ecclésiastique à la cour de France."
+},
         {
-          name: "Pierre le Vénérable & Bernard de Clairvaux",
-          dates: "P. le Vénérable : 1092–1156 · B. de Clairvaux : 1090–1153",
-          tome: 1,
-          history: "Deux piliers religieux majeurs du XIIe siècle, réformateurs monastiques et penseurs de la foi.",
-          roman: "François, Maxime et le Père Étienne les citent comme repères chronologiques essentiels de leur siècle d'accueil."
-        },
+  name: "Pierre le Vénérable & Bernard de Clairvaux",
+  dates: "P. le Vénérable : v. 1092–1156 · B. de Clairvaux : 1090–1153",
+  tome: 1,
+  history: "Deux géants monastiques du XIIe siècle, à la fois amis et rivaux. Pierre le Vénérable, neuvième abbé de Cluny, réforme son ordre, offre l'asile au philosophe Abélard et commande en 1143 la première traduction latine du Coran pour répondre à l'islam par la théologie. Bernard de Clairvaux (canonisé en 1174), véritable « conscience de l'Occident », soumet Guillaume X en 1135, combat Henri de Lausanne, rédige la règle des Templiers et prêche la deuxième croisade à Vézelay en 1146.",
+  roman: "Régulièrement évoqués par François, Maxime, Pierre et le Père Étienne comme repères chronologiques et spirituels de leur époque d'exil — Maxime rappelant dès le Tome 1 que Bernard de Clairvaux n'a « même pas encore prêché » la deuxième croisade pour empêcher Pierre de commettre un anachronisme.",
+  note: "Tout opposait ces deux amis sur la façon de prier : Pierre défendait la splendeur liturgique de Cluny et voulait débattre avec l'islam par les livres en faisant traduire le Coran, tandis que Bernard prônait le dépouillement radical de Cîteaux et jetait l'Occident sur les routes de la croisade."
+},
         {
           name: "Raymond de Poitiers",
           dates: "Naissance : vers 1115 · Décès : 1149 (Prince d'Antioche)",
           tome: 2,
           history: "Fils du duc Guillaume IX, chevalier renommé devenu prince croisé d'Antioche par mariage.",
-          roman: "Oncle d'Aliénor, il combat lors du grand tournoi de Saint-Marcel : un guerrier imposant et fier de son rang."
-        }
+          roman: "Oncle d'Aliénor, il combat lors du grand tournoi de Saint-Marcel : un guerrier imposant et fier de son rang.",
+		  note: "Retenez bien ce nom, car il est au cœur de la rupture entre Aliénor et Louis VII ! Fils de Guillaume IX le Troubadour et oncle d’Aliénor, Raymond devient prince d’Antioche par mariage. En mars 1148, lors de la deuxième croisade, c’est chez lui qu’éclate la crise politique et conjugale du couple royal : les rumeurs d’adultère autour de cet oncle brillant marqueront le début de la fin pour le premier mariage d’Aliénor."
+        },
+		{
+  name: "Richard Cœur de Lion",
+  dates: "Naissance : 1157 · Décès : 1199 à Châlus (Roi d'Angleterre)",
+  tome: 5,
+  history: "Troisième fils d'Henri II et d'Aliénor d'Aquitaine, dont il est l'enfant préféré, il reçoit l'Aquitaine et incarne, à l'image de son arrière-grand-père Guillaume IX, le prince guerrier et troubadour. Couronné roi d'Angleterre en 1189, il part pour la troisième croisade avec Philippe Auguste, prend Saint-Jean-d'Acre en 1191, puis est capturé sur le chemin du retour et libéré contre une rançon colossale de 150 000 marcs d'argent. Il meurt en 1199 d'un simple carreau d'arbalète reçu au siège du château de Châlus, en Limousin, et repose à Fontevraud aux pieds de son père.",
+  roman: "Investi duc d'Aquitaine à Limoges en 1172 sous les yeux de Joullan, ce « fauve » terrifie Mathilde, qui le sait avide de gloire et de sang. En 1182 (« La Colère du Lion » dans le Carnet Rose), il assiège le Puy-Saint-Front allié au comte Hélie : il incendie les hourds, rase les remparts, défait Guilhem l'Acier en combat (épargné grâce au sacrifice du jeune Raimon) et laisse ses routiers piller la ville, causant la mort de Peyre le Tanneur et l'infirmité de Pèir. Parti en croisade en 1189, il entraîne Raimon Jullian — traumatisé par le massacre des trois mille prisonniers d'Acre — et le vieux Guillaume le Templier. Sa mort à Châlus en 1199 clôt l'ère de la force brute : à Fontevraud, devant son gisant, Pèir finance les cierges de ses funérailles pour savourer sa revanche : « L'infirme est debout, et le Roi est couché ».",
+  note: "Derrière la légende dorée du roi croisé, Richard Cœur de Lion fut un souverain presque toujours absent d'Angleterre, poète à ses heures mais d'une brutalité redoutée en Aquitaine — et dont la rançon record (150 000 marcs d'argent) saigna tout l'empire Plantagenêt. Ironie de l'Histoire : ce guerrier invaincu face à Saladin finit abattu devant un modeste château limousin par un simple carreau d'arbalète."
+},
       ];
 
       const listContainer = document.getElementById('figuresList');
@@ -372,8 +436,9 @@
       const vRoman = document.getElementById('viewerRoman');
       const vRomanBox = document.getElementById('viewerRomanBox');
       const btnReveal = document.getElementById('btnRevealSpoiler');
-
-      // Détection fiable du niveau de lecture choisi dans le site
+	  const vNoteBox = document.getElementById('viewerNoteBox');
+const vNote = document.getElementById('viewerNote');
+	        // Détection fiable du niveau de lecture choisi dans le site
       function getReadingLevel() {
         try {
           // Lit la clé universelle du site (ou du sélecteur en haut)
@@ -403,6 +468,12 @@
         vName.textContent = f.name;
         vHistory.textContent = f.history;
         vRoman.textContent = f.roman;
+		if (f.note) {
+  vNote.textContent = f.note;
+  vNoteBox.hidden = false;
+} else {
+  vNoteBox.hidden = true;
+}
 
         // Défloutage automatique si le tome du roman est inférieur ou égal au choix du lecteur
         if (f.tome > userLevel) {
