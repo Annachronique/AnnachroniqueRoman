@@ -2996,7 +2996,7 @@ window.PERSONNAGES = [
 "radio": [],
 "portrait": [
 "assets/portraits/Jeanneportrait.jpg",
-"assets/portraits/jeanncrayon.jpg"
+"assets/portraits/Jeanncrayon.jpg"
 ]
 },
 {
@@ -3150,7 +3150,10 @@ window.PERSONNAGES = [
 2
 ]
 ],
-"rel": [],
+"rel": [
+  ["alienor", "Sœur cadette d'", 2],
+  ["elise", "Amie d'", 2]
+],
 "pieces": [],
 "illus": [],
 "radio": []
@@ -3486,7 +3489,11 @@ window.PERSONNAGES = [
 "pieces": [],
 "illus": [],
 "radio": [],
-"portrait": "assets/portraits/Joulan.jpg"
+"portrait": [
+  "assets/portraits/Joulan.jpg",
+  "assets/portraits/Joullan30ans.jpg",
+  "assets/portraits/Joullanvieux.jpg"
+]
 },
 {
 "id": "guilhema",
@@ -3850,7 +3857,8 @@ window.PERSONNAGES = [
 "desc": "Écrasée par un mur au siège de 1182 : il marche avec une canne ferrée qu'il a lui-même conçue.",
 "tome": 5
 }
-]
+],
+"portrait": "assets/portraits/Peir.jpg",
 },
 {
 "id": "arnaut",
@@ -3990,6 +3998,10 @@ window.PERSONNAGES = [
 "desc": "Brisé et mal ressoudé, souvenir de son calvaire conjugal.",
 "tome": 5
 }
+],
+"portrait": [
+"assets/portraits/Beatriz.jpg",
+["assets/portraits/Beatrizordre.jpg", 5]
 ]
 },
 {
@@ -4117,7 +4129,10 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": [
+  "assets/portraits/Raimon.jpg",
+  ]
 },
 {
 "id": "bernat",
@@ -4227,7 +4242,12 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": [
+  "assets/portraits/Douce.jpg",
+  "assets/portraits/douceenfant.jpg",
+  "assets/portraits/doucemariage.jpg",
+]
 },
 {
 "id": "abel",
@@ -4337,7 +4357,11 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": [
+  "assets/portraits/Dameeleagarde.jpg",
+  ["assets/portraits/eleagarde.jpg", 5]
+]
 },
 {
 "id": "boson",
@@ -4392,7 +4416,10 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": [
+  "assets/portraits/boson.jpg",
+  ]
 },
 {
 "id": "simon",
