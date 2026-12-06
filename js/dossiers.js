@@ -98,7 +98,7 @@
   }
 
   function render(id) {
-    const c = byId[id] || DATA.at(0);
+    const c = byId[id] || DATA;
     currentId = c.id;
     const G = GROUPS[c.group];
     const wanted = c.poster === 'recherche';
@@ -109,7 +109,7 @@
     let portrait = '';
     if (Array.isArray(c.portrait) && c.portrait.length) {
       const slides = c.portrait.map((item, idx) => {
-        const src = Array.isArray(item) ? item.at(0) : item;
+        const src = Array.isArray(item) ? item : item;
         const tome = Array.isArray(item) ? item.at(1) : 1;
         return '<div class="slide-item' + (idx === 0 ? ' is-active' : '') + '"' + tomeAttr(tome) + '>' +
           '<button type="button" class="poster-img" data-zoom="' + src + '" data-caption="' + esc(c.name) + '">' +
