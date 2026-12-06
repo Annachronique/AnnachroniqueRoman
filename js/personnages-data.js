@@ -1610,7 +1610,6 @@ window.PERSONNAGES = [
 ]
 ],
 "pieces": ["acte-affranchissement", "permis-marie"],
-],
 "illus": [],
 "radio": [],
 "portrait": "assets/portraits/marie.jpg"
