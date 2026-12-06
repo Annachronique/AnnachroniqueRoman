@@ -105,7 +105,7 @@
       scrollTrigger: {
         trigger: '.book-stage',
         start: 'top top',
-        end: '+=' + (n * 85) + '%',
+        end: '+=' + (n * 35) + '%',
         pin: true,
         scrub: 0.8,
         onUpdate: function (self) { setDot(Math.min(n - 1, Math.floor(self.progress * n * 0.999))); }
@@ -118,7 +118,7 @@
     // fondu entre les étapes
     for (let i = 1; i < n; i++) {
       tl.to(steps[i - 1], { autoAlpha: 0, y: -40, duration: 0.35 }, i - 0.45)
-        .fromTo(steps[i], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35 }, i - 0.2);
+        .fromTo(steps[i], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35 }, i - 0.35);
     }
     // clic sur les pastilles
     dots.forEach(function (d, i) {
