@@ -544,9 +544,7 @@ window.PERSONNAGES = [
 4
 ]
 ],
-"pieces": [
-"bulletin-elise"
-],
+"pieces": ["bulletin-elise", "memo-neuf-chronos"],
 "illus": [
 [
 "assets/scenes/ecole-elise.jpg",
@@ -687,13 +685,12 @@ window.PERSONNAGES = [
 "Travaille avec",
 1
 ],
-[
-"geraud",
+["geraud",
 "Réquisitionné par",
 2
 ]
 ],
-"pieces": [],
+"pieces": ["cdd-bourdeilles", "troc-renaud"],
 "illus": [],
 "radio": [],
 "portrait": [
@@ -797,7 +794,7 @@ window.PERSONNAGES = [
 2
 ]
 ],
-"pieces": [],
+"pieces": ["fromagerie-pierre"],
 "illus": [
 [
 "assets/scenes/bergerie-jean.jpg",
@@ -1612,8 +1609,7 @@ window.PERSONNAGES = [
 4
 ]
 ],
-"pieces": [
-"acte-affranchissement"
+"pieces": ["acte-affranchissement", "permis-marie"],
 ],
 "illus": [],
 "radio": [],
@@ -1734,7 +1730,7 @@ window.PERSONNAGES = [
 5
 ]
 ],
-"pieces": [],
+"pieces": ["requisition-temple"],
 "illus": [],
 "radio": [
 {
@@ -2250,7 +2246,7 @@ window.PERSONNAGES = [
 2
 ]
 ],
-"pieces": [],
+"pieces": ["cdd-bourdeilles"],
 "illus": [],
 "radio": []
 },
@@ -3342,9 +3338,9 @@ window.PERSONNAGES = [
     ["joullan", "Mère de", 5],
     ["lily", "Mère de", 5],
     ["guilhem", "Mère de", 5],
-    ["elegarde", "Protégée d'", 5]
+     ["elegarde", "Protégée d'", 5]
   ],
-  "pieces": [],
+  "pieces": ["quittance-boson", "requisition-temple"],
   "illus": [
   [
         "assets/scenes/mathildeetmarie.jpg",
@@ -3407,6 +3403,10 @@ window.PERSONNAGES = [
       ]
 	],
     "radio": [],
+	"altImage": {
+  "src": "assets/scenes/arbre-généaologique.jpg",
+  "title": "Arbre généalogique de la famille Jullian"
+},
     "portrait": "assets/portraits/bernard.jpg"
   },
 {
@@ -4185,7 +4185,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["registre-bernat"],
 "illus": [],
 "radio": []
 },
@@ -4240,7 +4240,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["contrat-douce"],
 "illus": [],
 "radio": [],
 "portrait": [
@@ -4414,7 +4414,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["quittance-boson"],
 "illus": [],
 "radio": [],
 "portrait": [
@@ -4548,8 +4548,8 @@ window.PERSONNAGES = [
 4
 ]
 ],
-"pieces": [],
-"illus": [,
+"pieces": ["rapport-twix", "blog-anne-zozar"],
+"illus": [
 [
 "assets/scenes/interrogatoire.jpg",
 "Interrogé par les agents Chronos"
@@ -4609,7 +4609,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["leurre-clara"],
 "illus": [],
 "radio": [],
 "portrait": "assets/portraits/Clara.jpg"
@@ -4720,7 +4720,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["blog-anne-zozar"],
 "illus": [],
 "radio": []
 },
@@ -4775,7 +4775,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["registre-bernat"],
 "illus": [],
 "radio": []
 },
@@ -4995,7 +4995,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["memo-neuf-chronos"],
 "illus": [],
 "radio": []
 },
@@ -5050,7 +5050,7 @@ window.PERSONNAGES = [
 ]
 ],
 "rel": [],
-"pieces": [],
+"pieces": ["memo-neuf-chronos"],
 "illus": [],
 "radio": []
 }
@@ -5109,5 +5109,161 @@ window.DOCUMENTS = {
 "type": "lettre",
 "tome": 2,
 "html": "<p>Note personnelle — à l&#x27;attention de Sylvie Jointe au rapport IPHT-JM/1135/031</p><p>Sylvie,</p><p>Tu trouveras ci-joint le rapport complet sur la dernière modélisation du DIODE. Rien de très neuf pour toi, j’en conviens — tu avais vu venir plusieurs des effets de phase. Mais j’ai quand même tenu à poser tout à plat.</p><p>Je ne vais pas tourner autour du pot : je doute sérieusement qu’on puisse “récupérer” les voyageurs. Pas dans un sens classique du terme.</p><p>Les paramètres de résonance sont trop sensibles. Le corridor de phase s’est refermé selon un profil non cyclique — il ne s’agit pas d’un simple aller-retour dans une cavité fermée. On a déclenché un effet tunnel asymétrique, sans point de rebroussement clairement identifiable. En clair : le chemin du retour n’est pas symétrique à celui de l’aller.</p><p>Et même en admettant qu’on réplique les conditions de transition — ce qui est déjà quasi impossible sans la polarité exacte, la température de cœur, et les contraintes gravitationnelles accidentelles (je soupçonne le passage d’un front de masse atmosphérique à l’instant critique, jamais mesuré) — il faudrait que les voyageurs se trouvent au bon endroit au bon moment.</p><p>Et même ça, on ne sait pas comment leur envoyer le signal. Pas avec nos moyens actuels.</p><p>Je n’aime pas ce que ça implique. J’ai peur qu’on ait ouvert une porte à sens unique. Ou pire, qu’elle ne s’ouvre que sous des conditions qu’on ne pourra pas reproduire sans risquer de perdre encore du monde.</p><p>Je continue à travailler sur un éventuel mécanisme de réancrage — j’ai quelques pistes avec la polarisation inverse du cœur via des ondes gravimétriques simulées — mais c’est du bricolage. Des hypothèses plus que des plans.</p><p>Je sais que tu espérais mieux. Moi aussi.</p><p>Jean-Marc</p>"
-}
+},
+"cdd-bourdeilles": {
+    "title": "Charte de louage à terme — Maxime & Baron Géraud (1135)",
+    "type": "charte",
+    "tome": 2,
+    "html": "<div class=\"doc-head\"><span>BARONNIE DE BOURDEILLES · SAINT-MARTIN 1135</span><strong>Charte de louage d'ouvrage à durée déterminée</strong><small>Acte reçu par le chapelain du château de Bourdeilles</small></div>" +
+      "<p>Sachent tous, présents et à venir, que Messire <strong>Maxime</strong>, maître des rouages, consent à louer ses services et son génie aux maçons de haut baron <strong>Géraud de Bourdeilles</strong> pour élever chèvres de levage et courtines.</p>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Durée ferme</dt><dd>Douze mois exacts, de cette Saint-Martin à la Saint-Martin prochaine, sans servitude perpétuelle.</dd>" +
+        "<dt>Contrepartie</dt><dd>Détachement à Saint-Marcel de trois chevaliers bannerets : Messires Guillaume de Larnac, Arnaud de Brézac et Thibault de la Roche.</dd>" +
+        "<dt>Clause pénale</dt><dd>Si l'artisan rompt son serment avant terme, Saint-Marcel perdra le droit de chasse et devra verser cent livres d'argent.</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Mention du scribe : <em>« L'étranger nomme ceci un contrat à terme. Usage inconnu de nos pères, mais fort profitable aux pierres de Monseigneur. »</em></p>"
+  },
+   "quittance-boson": {
+    "title": "Sommation de péage & « amende pour poussière » — Boson de Talleyrand",
+    "type": "charte",
+    "tome": 5,
+    "html": "<div class=\"doc-head\"><span>SEIGNEURIE DE TALLEYRAND · ROUTE DE BERGERAC</span><strong>Quittance de péage forcé et d'amendes seigneuriales</strong><small>Perçue à main armée sur les convois de la Maison Jullian (v. 1150–1160)</small></div>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Redevable</dt><dd>Charrettes de la Maison Jullian (cuirs tannés et tonneaux de Bergerac)</dd>" +
+        "<dt>Droit de pontage</dt><dd>Taxe de traversée sur pont à péage <em>(pont inexistant sur ce gué)</em></dd>" +
+        "<dt>Amende annexe</dt><dd>« Poussière soulevée sur la route de Bergerac » — tarif doublé à discrétion</dd>" +
+        "<dt>Menace d'exécution</dt><dd>Saisie de la cargaison pour contrôle et jarrets des bêtes tranchés au passage</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Note de comptabilité de Mathilde au verso : <em>« Payé comme charge d'exploitation inévitable. La paix s'achète, jusqu'au jour où nous paierons une lance de Bourdeilles. »</em></p>"
+  },
+   "contrat-douce": {
+    "title": "Avenant au « Contrat de fer » — Douce Jullian & Gaucelm (1198)",
+    "type": "charte",
+    "tome": 5,
+    "html": "<div class=\"doc-head\"><span>CHANCELLERIE D'AQUITAINE · SÉNÉCHAUSSÉE DE BORDEAUX</span><strong>Cédula d'avenant et de réserve au Contrat de Fer (An de grâce MCXCVIII)</strong><small>Instrument public reçu par Maître Bernat Jullian, notaire juré de Périgueux</small></div>" +
+      "<p>Sachent tous, présents et à venir, clercs, barons, bourgeois et gens de loi qui ces présentes lettres verront ou orront, que l'an de l'Incarnation de Notre-Seigneur mil cent quatre-vingt-dix-huit, au déclin de l'automne, se sont présentés en leurs propres personnes : d'une part, noble homme <strong>Messire Gaucelm</strong>, chevalier et sénéchal servant la cour de nos seigneurs Plantagenêts ; et d'autre part, <strong>Damoiselle Douce</strong>, fille légitime de feu Messire Guilhem Jullian dit l'Acier et de Dame Marie du Moulin, nièce et pupille de Maître Joullan Jullian, premier consul juriste du Puy-Saint-Front.</p>" +
+      "<p>Comme ainsi soit que traité de mariage et alliance perpétuelle ait été accordé entre lesdites parties, <em>pro bono pacis</em> et pour l'accroissement mutuel de leurs maisons — ledit sénéchal apportant protection de lance, immunité seigneuriale, rang de cour et sauvegarde contre toute clameur d'officialité ou soupçon de maléfice ; ladite Damoiselle apportant dot sonnante en deniers bordelais, lettres de change de Marseille et Flandres, et crédit des comptoirs de sa maison — il a été expressément convenu, stipulé et juré sur les saints Évangiles, <em>sine dolo et fraude</em>, que ledit mariage demeure soumis aux réserves irrévocables qui ensuivent, nonobstant toute coutume contraire de Bordeaux, de Gascogne ou du Périgord :</p>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Item primo — Bassillac</dt><dd>Nonobstant la puissance maritale qui soumet ordinairement les biens de l'épouse à la main de l'époux, Messire Gaucelm cède, quitte et délaisse à perpétuité à ladite Douce, sans rien retenir ni réserver, la pleine et entière administration, jouissance, clef, cens et garde de l'hospice et sanatorium sis au lieu de Bassillac, ensemble ses caves, cuves, simples, linges et revenus. Ledit sénéchal ne pourra y entrer en maître, ni en distraire un seul denier, ni en interdire l'accès à son épouse ou à Maître Arnaut Jullian, sous peine de félonie domestique.</dd>" +
+        "<dt>Item secundo — Bordeaux</dt><dd>Il est loisible à ladite Dame Douce, en toute saison et même au milieu des tapisseries des Flandres de son antichambre bordelaise, de dresser fourneaux, mortiers de pierre, alambics de verre et cornues, et d'y cuire décoctions, écorces de saule et onguents, <em>salvo jure</em> de ses propres mains, sans que nul clerc ni médecin de l'archevêque puisse l'en détourner.</dd>" +
+        "<dt>Item tertio — Du lit nuptial</dt><dd>Ledit Messire Gaucelm renonce dès à présent et pour toujours à toute plainte, querelle ou demande de séparation fondée sur la senteur du camphre, du soufre, du saule ou du vinaigre bouilli qui s'attacherait aux doigts, aux robes ou à la couche de ladite épouse ; tenant icelle odeur pour honnête et salubre, et non pour répugnance ni sortilège.</dd>" +
+        "<dt>Item quarto — Retour de dot</dt><dd>Si ledit sénéchal venait à enfreindre l'un quelconque des articles ci-dessus couchés, ou prétendait retenir sa femme recluse en donjon contre son gré, toutes les lettres de change et créances de la Maison Jullian seraient aussitôt retirées de son ost et la dot entière restituée au double, <em>sub poena</em> de déchéance devant la cour ducale.</dd>" +
+      "</dl>" +
+      "<p><em>Fait, lu et scellé en double parchemin, de cire rouge aux armes du Mande et du lion d'Aquitaine.</em></p>" +
+      "<p class=\"doc-foot\"><strong>Apostille au bas du vélin, de la main de Douce :</strong> <em>« Oncle Joullan — Bernat m'assure que cet acte est forgé comme une porte de coffre, mais son latin sent la ruse et les détours de Périgueux. Vérifie chaque ligne avec tes lunettes de notaire, je t'en prie : n'y a-t-il point quelque virgule cachée dans la coutume de Bordeaux qui permettrait à Gaucelm de saisir Bassillac après les noces, ou à l'évêque de casser ma clause sur les alambics ? Dis-moi s'il tient debout devant la loi. Sinon, tu connais mon serment : je l'empoisonne avant la bénédiction. — Douce. »</em></p>"
+  },
+   "registre-bernat": {
+    "title": "Registre fiscal annoté — La balise de Bernat Jullian (XIIIe s.)",
+    "type": "liber",
+    "tome": 4,
+    "html": "<div class=\"doc-head\"><span>COMMUNE DE PÉRIGUEUX · ARCHIVES DU XIIIe SIÈCLE</span><strong>Extrait d'acte fiscal &amp; traité de mouture (Maître Bernat Jullian)</strong><small>Pièce annotée au XIXe siècle par Paul Jullian, dernier descendant</small></div>" +
+      "<p><em>« Item. Concessio a perpetuitat per las sièis pèiras d'espera, establissent lo vector drech cap a la Rèina. Taxa : Zèro denièr. »</em></p>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Anomalie n° 1</dt><dd>Emploi du mot <strong>« Zèro »</strong> là où tout notaire du XIIIe s. écrit <em>franchise</em> ou <em>néant</em>.</dd>" +
+        "<dt>Anomalie n° 2</dt><dd>Emploi mathématique de <strong>« vector »</strong> (direction dans l'espace), répété mot pour mot dans des actes sans rapport.</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Note exaspérée de Paul Jullian (v. 1890) : <em>« Copiste médiocre ou faussaire ? Ce concept de zéro n'a aucun sens ici. »</em></p>"
+  },
+  "requisition-temple": {
+    "title": "Mandat refusé de l'Ordre du Temple — Mathilde & Guillaume",
+    "type": "charte",
+    "tome": 5,
+    "html": "<div class=\"doc-head\"><span>ORDRE DU TEMPLE · COMMANDERIE DU PÉRIGORD</span><strong>Réquisition du Grand Maître (refusée au comptoir)</strong><small>Parchemin jeté sur les pavés par Frère Guillaume de Larnac</small></div>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Marchandise exigée</dt><dd>50 selles de guerre et tout le stock de cuir bouilli pour Sarlat.</dd>" +
+        "<dt>Promesse de paiement</dt><dd><del>« L'Ordre paiera à la Saint-Michel. »</del> — <em>Arriérés de l'an passé non soldés.</em></dd>" +
+        "<dt>Règlement final</dt><dd>Payé comptant en or par le sergent du Temple avant chargement des peaux.</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Mention barrée par Mathilde : <em>« La Maison Jullian ne fait pas crédit, Messire. Même à Dieu. En or. Pas en bénédictions. »</em></p>"
+  },
+  "registre-bernat": {
+    "title": "Registre fiscal annoté — La balise de Bernat Jullian (XIIIe s.)",
+    "type": "liber",
+    "tome": 4,
+    "html": "<div class=\"doc-head\"><span>COMMUNE DE PÉRIGUEUX · ARCHIVES DU XIIIe SIÈCLE</span><strong>Extrait d'acte fiscal &amp; traité de mouture (Maître Bernat Jullian)</strong><small>Pièce annotée au XIXe siècle par Paul Jullian, dernier descendant</small></div>" +
+      "<p><em>« Item. Concessio a perpetuitat per las sièis pèiras d'espera, establissent lo vector drech cap a la Rèina. Taxa : Zèro denièr. »</em></p>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Anomalie n° 1</dt><dd>Emploi du mot <strong>« Zèro »</strong> là où tout notaire du XIIIe s. écrit <em>franchise</em> ou <em>néant</em>.</dd>" +
+        "<dt>Anomalie n° 2</dt><dd>Emploi mathématique de <strong>« vector »</strong> (direction dans l'espace), répété mot pour mot dans des actes sans rapport.</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Note exaspérée de Paul Jullian (v. 1890) : <em>« Copiste médiocre ou faussaire ? Ce concept de zéro n'a aucun sens ici. »</em></p>"
+  },
+   "blog-anne-zozar": {
+    "title": "Blog d'Ismaël — « Anne Zozar » & saturation par bots",
+    "type": "rapport",
+    "tome": 4,
+    "html": "<div class=\"doc-head\"><span>LES CHRONIQUES D'ISMAËL · ARCHÉOLOGIE &amp; HUMOUR</span><strong>Billet de terrain — Cathédrale Saint-Front (13 mai 2032)</strong><small>Archive capturée avant saturation · 99+ commentaires générés</small></div>" +
+      "<p><em>« ...Et pour finir cette journée sous les coupoles de Saint-Front, une petite énigme pour nos lecteurs ! Nous avons débusqué la trace d'une certaine \"Anne Zozar\", généreuse donatrice du XIIe siècle. Le plus drôle ? Son nom ressemble tellement à \"Anne 2023\" qu'on a bien failli appeler le Doc d'Interstellar ! Moralité : en archéologie, il ne faut jamais croire ce que l'on voit, mais ce que le Professeur Lachapelle nous dit de voir. ;) »</em></p>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>@X-File-Dordogne</dt><dd>« On sait tous que Saint-Front est une antenne relais pour les Pléiadiens. Bien joué l'archéo, tu as trouvé la date du Grand Saut. »</dd>" +
+        "<dt>@VéritéPure</dt><dd>« Regardez bien la photo 3. On voit clairement que c'est un montage Photoshop. Les ombres sur le \"2\" ne correspondent pas à l'angle du soleil. Encore un étudiant qui veut son quart d'heure de gloire sur TikTok. »</dd>" +
+        "<dt>@TempleSecret</dt><dd>« Anne 2023 = 2+0+2+3 = 7. Le chiffre sacré. Le message est clair, les Templiers sont revenus de l'espace. Ne vous laissez pas endormir par le gouvernement. »</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Protocole Chronos appliqué : noyer la preuve authentique sous un océan de délire complotiste pour discréditer l'auteur.</p>"
+  },
+   "memo-neuf-chronos": {
+    "title": "Mémo interne Chronos — Bilan comptable « Neuf partis, neuf retrouvés »",
+    "type": "rapport",
+    "tome": 4,
+    "html": "<div class=\"doc-head\"><span>CELLULE SÉCURITÉ DU PATRIMOINE · NOTE CLASSIFIÉE</span><strong>Régularisation comptable — Opération Forêt des Genêts</strong><small>Tour La Défense · Diffusion restreinte : Dir. Keller / Dumas</small></div>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Sorties (2023)</dt><dd><strong>9</strong> ressortissants (6 civils + 3 membres de l'équipe de secours).</dd>" +
+        "<dt>Pertes non rentrées</dt><dd><strong>-2</strong> (François Dubois décédé sur place ; Jean-Marc Marchand classé en « mort incertaine »).</dd>" +
+        "<dt>Compensation (2026)</dt><dd><strong>+2</strong> sujets exogènes du XIIe siècle intégrés à l'état civil : cibles <em>HÉRA</em> (I. Delarche) et <em>SÉLÉNÉ</em> (M. Lavandiera).</dd>" +
+        "<dt>Équation finale</dt><dd>9 - 2 + 2 = <strong>9</strong>. Mention officielle : <em>« Neuf partis, neuf retrouvés. Dossier clos. »</em></dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Note d'Élise Dubois (Artémis) : <em>« Une équation qu'on maquille pour qu'elle tombe juste, plutôt qu'une vérité qu'on assume. »</em></p>"
+  },
+  "leurre-clara": {
+    "title": "Note piégée de Clara Mercier — Le faux « Codex de Pèir »",
+    "type": "rapport",
+    "tome": 4,
+    "html": "<div class=\"doc-head\"><span>ARCHIVE UNIVERSITAIRE · COURRIEL INTERCEPTÉ</span><strong>Alerte urgente : Codex de Pèir de Marseille &amp; flore de Fontevraud</strong><small>Rédigé par Clara Mercier · Intercepté simultanément par Chronos et les TTS</small></div>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Thèse fabriquée</dt><dd>Découverte fortuite à Marseille d'un Codex de Pèir prouvant l'existence d'un réseau actif depuis le XIIe s., dont la liste complète serait enfouie à Fontevraud.</dd>" +
+        "<dt>Leurre botanique</dt><dd>Une plante médicinale rare, identifiée au XVIIe s. par un médecin fictif (<em>Gabriel Jullian</em>), signalerait l'emplacement exact du coffre dans les jardins de l'abbaye.</dd>" +
+        "<dt>Effet réel (20h00)</dt><dd>Trois unités de l'Agence déroutées sur l'A10 et tous les drones TTS occupés à fouiller les parterres pendant deux heures.</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Appréciation du Directeur Keller : <em>« Clara Mercier est une excellente archéologue. Ses références sont impeccables. Mais le codex de Pèir de Marseille n'existe pas. C'est du bon travail. »</em></p>"
+  },
+  "troc-renaud": {
+    "title": "Reçu de troc — Renaud le Rouennais & Maxime (Noël 1135)",
+    "type": "charte",
+    "tome": 2,
+    "html": "<div class=\"doc-head\"><span>NÉGOCE DE RENAUD LE ROUENNAIS · NATIVITÉ 1135</span><strong>Mémoire de livraison et de troc — Pierres de forge rares</strong><small>Commande : Messire Maxime · Solde à la livraison : Messire Pierre</small></div>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Fourniture</dt><dd>2 livres de pyrolusite et 2 livres de chromite — total négocié : <strong>750 deniers</strong> (le prix de trois vaches).</dd>" +
+        "<dt>Franchise</dt><dd>Charte d'exemption de péage d'un an sur les terres de Dame Isabelle (<strong>50 deniers</strong>).</dd>" +
+        "<dt>Objet précieux</dt><dd>Un « petit horloge de poignet » en or pur qui bouge tout seul sans clef (<strong>400 deniers</strong>).</dd>" +
+        "<dt>Monnaie sonnante</dt><dd><strong>200 deniers</strong> d'argent, dont les 50 derniers versés à Noël par Pierre.</dd>" +
+        "<dt>Contrepartie d'acier</dt><dd>Une épée de trempe inédite forgée par Éloi selon les plans de Maxime, remise à la Nativité.</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Note de route de Renaud : <em>« À Bordeaux, un maître de navire m'a offert deux chaînes d'or et une mule pour l'horloge. C'est comme un cœur d'oiseau qui bat sous le métal. »</em></p>"
+  },
+  "permis-marie": {
+    "title": "Certificat d'examen du permis moto — Marie Lavandiera",
+    "type": "rapport",
+    "tome": 3,
+    "html": "<div class=\"doc-head\"><span>RÉPUBLIQUE FRANÇAISE · SÉCURITÉ ROUTIÈRE</span><strong>Reçu provisoire d'examen — Permis moto (Catégorie A2)</strong><small>Justificatif d'absence : « Week-ends d'études » · CRIA de Périgueux</small></div>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Candidate</dt><dd><strong>Marie Lavandiera</strong> (dossier primo-arrivante · CRIA de Périgueux)</dd>" +
+        "<dt>Décision</dt><dd><strong>FAVORABLE</strong> — Titre provisoire valable 4 mois</dd>" +
+        "<dt>Observation technique</dt><dd>Équilibre et lecture de trajectoire exceptionnels : « aborde les virages avec l'aisance d'une cavalière ».</dd>" +
+        "<dt>Pièce annexe</dt><dd>Ticket de caisse — Casque intégral &amp; blouson de cuir noir (achat discret)</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Annotation d'Anne Dubois en marge : <em>« C'était donc ça, tes mystérieux week-ends d'études à l'internat ? Tes fameuses \"autres libertés\" qui m'inquiétaient tant ! »</em></p>"
+  },
+  "fromagerie-pierre": {
+    "title": "Prospectus commercial — Fromagerie Lavigne (Bordeaux)",
+    "type": "rapport",
+    "tome": 4,
+    "html": "<div class=\"doc-head\"><span>MAISON LAVIGNE · BORDEAUX</span><strong>« Le Cabécou de la Grâce » — Affineur artisanal</strong><small>Fournisseur officiel de plusieurs tables étoilées de Gironde</small></div>" +
+      "<p><em>« Issus d'un secret familial séculaire transmis de génération en génération dans la vallée de la Dronne, nos palets de chèvre sont moulés à l'ancienne et affinés sur claies de bois brut, loin de toute standardisation industrielle. »</em></p>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Spécialité phare</dt><dd><strong>Cabécou de Saint-Marcel</strong> (pâte crémeuse ou sèche, cœur serré à 6 semaines d'affinage).</dd>" +
+        "<dt>Logistique</dt><dd>Expédition possible en caisses isothermes à double paroi (feutre humide et évents ventilés).</dd>" +
+        "<dt>Garantie maison</dt><dd>Qualité monitorée · Garanti sans « hérésie fromagère ».</dd>" +
+      "</dl>" +
+      "<p class=\"doc-foot\">Note du Dr Sylvie Martin : <em>« Avoir possiblement modifié l'histoire culinaire française avec une recette de paysan du XIIe siècle... et la vendre comme un secret familial. »</em></p>"
+  }
 };
