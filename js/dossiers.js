@@ -102,6 +102,9 @@
     currentId = c.id;
     const G = GROUPS[c.group];
     const wanted = c.poster === 'recherche';
+    const posterTitle = wanted
+      ? 'Avis de recherche'
+      : (c.group === '2032' ? 'Portrait' : 'Rang & lignée');
     const num = 'AC-' + String(c.n).padStart(2, '0');
     let portrait = '';
     if (Array.isArray(c.portrait) && c.portrait.length) {
@@ -205,7 +208,7 @@
         '<div class="dossier-grid">' +
           /* Colonne de gauche : portrait seul, épuré de tout doublon */
           '<figure class="poster ' + (wanted ? 'is-wanted' : '') + '">' +
-            '<p class="poster-title">' + (wanted ? 'Avis de recherche' : 'Signalement') + '</p>' +
+            '<p class="poster-title">' + posterTitle + '</p>' +
             '<p class="poster-sub">' + (wanted ? 'Personne disparue en juillet 2023' : 'Archives AnnaChronique') + '</p>' +
             '<div class="poster-portrait">' + portrait + '</div>' +
             '<p class="poster-name">' + esc(c.name) + '</p>' +
