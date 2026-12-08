@@ -557,13 +557,17 @@ window.PERSONNAGES = [
 1
 ],
 [
-"assets/scenes/elise-isabelle.jpg",
-"Élise et Isabelle",
+"assets/scenes/eloietelise.jpg",
+"Élise et Eloi",
 1
 ]
 ],
 "radio": [],
-"portrait": "assets/portraits/Elise Dubois.jpg"
+"portrait": [
+  "assets/portraits/eliselycee.jpg",
+  "assets/portraits/elisecrayonXII.jpg",
+  ["assets/portraits/elisetts.jpg", 4]
+]
 },
 {
 "id": "maxime",
@@ -897,11 +901,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [
-[
-"assets/scenes/anne-lea-champignons.jpg",
-"Anne et Léa",
-2
-]
+  ["assets/scenes/anne-lea-champignons.jpg", "Anne et Léa", 2],
+  ["assets/scenes/Le Forgeron et son admiratrice.jpg", "Léa admire Adelin le forgeron", 2]
 ],
 "radio": [],
     "portrait": [
@@ -1154,7 +1155,7 @@ window.PERSONNAGES = [
 4
 ]
 ],
-"pieces": [],
+"pieces": ["appel-etat-civil"],
 "illus": [],
 "radio": [],
 "portrait": "assets/portraits/Laura.jpg"
@@ -1434,7 +1435,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [
 "liber-isabelle",
-"acte-affranchissement"
+"acte-affranchissement",
+"appel-etat-civil"
 ],
 "illus": [
 [
@@ -1612,7 +1614,9 @@ window.PERSONNAGES = [
 "pieces": ["acte-affranchissement", "permis-marie"],
 "illus": [],
 "radio": [],
-"portrait": "assets/portraits/marie.jpg"
+"portrait": ["assets/portraits/marie.jpg",
+["assets/portraits/marieXXI.jpg",4]
+]
 },
 {
 "id": "guillaume",
@@ -1730,7 +1734,13 @@ window.PERSONNAGES = [
 ]
 ],
 "pieces": ["requisition-temple"],
-"illus": [],
+"illus": [
+  [
+    "assets/scenes/guillaumeetraimon.jpg",
+    "Départ en croisade, Guillaume et Raimon",
+    5
+  ]
+],
 "radio": [
 {
 "type": "bras",
@@ -1739,6 +1749,10 @@ window.PERSONNAGES = [
 "desc": "Raidi par une blessure reçue lors du duel contre Julien et Maxime, puis paralysé par une blessure reçue face aux Sarrasins de Zengi.",
 "tome": 5
 }
+],
+"portrait": ["assets/portraits/guillaume.jpg",
+["assets/portraits/guillaumecroisade.jpg",5],
+["assets/portraits/guillaumevieux.jpg",5]
 ]
 },
 {
@@ -2246,8 +2260,15 @@ window.PERSONNAGES = [
 ]
 ],
 "pieces": ["cdd-bourdeilles"],
-"illus": [],
-"radio": []
+"illus": [
+  [
+    "assets/scenes/famillebourdeilles.jpg",
+    "La famille Bourdeilles",
+    5
+  ]
+],
+"radio": [],
+"portrait": "assets/portraits/comtedebourdeilles.jpg"
 },
 {
 "id": "mahaut",
@@ -2302,7 +2323,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/mahaut.jpg"
 },
 {
 "id": "arnaud",
@@ -2357,7 +2379,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/chevalierarnaut.jpg"
 },
 {
 "id": "thibault",
@@ -2420,7 +2443,8 @@ window.PERSONNAGES = [
 "desc": "Blessé lors de la mêlée d'automne ; Anne nettoie la plaie sans cautère au fer rouge.",
 "tome": 2
 }
-]
+],
+"portrait": "assets/portraits/thibault.jpg"
 },
 {
 "id": "marguerite-guerisseuse",
@@ -2572,8 +2596,15 @@ window.PERSONNAGES = [
 ]
 ],
 "pieces": [],
-"illus": [],
-"radio": []
+"illus": [
+[
+    "assets/scenes/Le Forgeron et son admiratrice.jpg",
+    "Léa admire les muscles de Adelin le forgeron",
+    1
+  ]
+],
+"radio": [],
+"portrait": "assets/portraits/adelin.jpg"
 },
 {
 "id": "eloi",
@@ -2658,8 +2689,15 @@ window.PERSONNAGES = [
 ]
 ],
 "pieces": [],
-"illus": [],
-"radio": []
+"illus": [
+[
+    "assets/scenes/eloietelise.jpg",
+    "Elise et Eloi son amoureux du XII siècle",
+    1
+  ]
+],
+"radio": [],
+"portrait": "assets/portraits/eloi.jpg"
 },
 {
 "id": "etienne",
@@ -3093,7 +3131,11 @@ window.PERSONNAGES = [
 2
 ]
 ],
-"radio": []
+"radio": [],
+"portrait": [
+  "assets/portraits/alienorportrait.jpg",
+  ["assets/portraits/alienor-nonne.jpg", 5]
+]
 },
 {
 "id": "petronille",
@@ -3151,7 +3193,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Pétronille.jpg",
 },
 {
 "id": "ademar",
@@ -3912,7 +3955,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait" :"assets/portraits/Arnaut.jpg"
 },
 {
 "id": "beatriz",
@@ -4073,7 +4117,11 @@ window.PERSONNAGES = [
 5
 ]
 ],
-"radio": []
+"radio": [],
+"portrait": [
+  "assets/portraits/Sibila.jpg",
+  "assets/portraits/sibilafatiguée.jpg"
+  ]
 },
 {
 "id": "raimon",
@@ -4127,7 +4175,13 @@ window.PERSONNAGES = [
 ],
 "rel": [],
 "pieces": [],
-"illus": [],
+"illus": [
+  [
+    "assets/scenes/guillaumeetraimon.jpg",
+    "Départ en croisade, Guillaume et Raimon",
+    5
+  ]
+],
 "radio": [],
 "portrait": [
   "assets/portraits/Raimon.jpg",
@@ -4186,7 +4240,7 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": ["registre-bernat"],
 "illus": [],
-"radio": []
+"radio": [],
 },
 {
 "id": "douce",
@@ -5264,5 +5318,35 @@ window.DOCUMENTS = {
         "<dt>Garantie maison</dt><dd>Qualité monitorée · Garanti sans « hérésie fromagère ».</dd>" +
       "</dl>" +
       "<p class=\"doc-foot\">Note du Dr Sylvie Martin : <em>« Avoir possiblement modifié l'histoire culinaire française avec une recette de paysan du XIIe siècle... et la vendre comme un secret familial. »</em></p>"
+  },
+  "appel-etat-civil": {
+    "title": "Transcription d'appel — Service Central de l'État Civil (2026)",
+    "type": "rapport",
+    "tome": 3,
+    "html": "<div class=\"doc-head\"><span>SERVICE CENTRAL DE L'ÉTAT CIVIL · ENREGISTREMENT AUDIO</span><strong>Demande d'immatriculation — Dossier signalé par le Dr Sylvie Martin</strong><small>Interlocutrice : Laura Vidal · Dossier marqué en rouge avec quatre points d'exclamation</small></div>" +
+      "<p><strong>Agent :</strong> Service Central de l'État Civil, bonjour.<br>" +
+      "<strong>Laura :</strong> Bonjour. Laura Vidal à l'appareil. Je téléphone au sujet de deux personnes que le docteur Sylvie Martin vous a signalées.<br>" +
+      "<strong>Agent :</strong> Une seconde… Martin… oui, je retrouve le dossier. Celui marqué en rouge avec quatre points d'exclamation. Madame, je préfère vérifier : nous parlons bien des deux femmes qui prétendent être nées au XIIe siècle ?<br>" +
+      "<strong>Laura :</strong> Elles ne le prétendent pas. Elles le sont.<br>" +
+      "<strong>Agent :</strong> D'accord. Je vais noter « elles le sont ». Je ne sais pas où le mettre dans le formulaire. Nom de la première personne ?<br>" +
+      "<strong>Laura :</strong> Isabelle de Saint-Marcel. Fille d'Aymon d'Atur.<br>" +
+      "<strong>Agent :</strong> Date de naissance ?<br>" +
+      "<strong>Laura :</strong> Aux environs de 1100.<br>" +
+      "<strong>Agent :</strong> Non, l'année.<br>" +
+      "<strong>Laura :</strong> 1100 est l'année.<br>" +
+      "<em>(Long silence. Musique administrative pendant trois minutes.)</em></p>" +
+      "<p><strong>Chef de service :</strong> Bonjour madame. On m'a dit que vous vouliez immatriculer une personne née en 1100.<br>" +
+      "<strong>Laura :</strong> Deux personnes. La seconde est née vers 1119.<br>" +
+      "<strong>Chef de service :</strong> Bien sûr. Tant qu'à faire. Possèdent-elles un acte de naissance ou un certificat de baptême ?<br>" +
+      "<strong>Laura :</strong> Isabelle doit avoir une mention dans un cartulaire abbatial, quelque part entre 1100 et 1115. Marie était serve : il n'y a même pas d'encre pour elle.<br>" +
+      "<em>(Nouvelle mise en attente. Au loin : « Thierry, viens voir. On a retrouvé des gens d'avant Philippe Auguste. »)</em></p>" +
+      "<dl class=\"doc-fields\">" +
+        "<dt>Nationalité</dt><dd>Nées en Périgord (duché d'Aquitaine), avant les frontières actuelles du Royaume de France.</dd>" +
+        "<dt>Justificatif de domicile</dt><dd>Manoir pillé et incendié en 1137 ; chaumière en torchis disparue au même moment.</dd>" +
+        "<dt>Patronymes attribués</dt><dd><strong>Delarche</strong> pour Isabelle ; <strong>Lavandiera</strong> pour Marie (le logiciel refusant les cases vides).</dd>" +
+        "<dt>Incident informatique</dt><dd>Le programme bloque au-delà de 120 ans. À <strong>926 ans</strong> (Isabelle), l'application a cessé de répondre ; à <strong>907 ans</strong> (Marie), le serveur s'est déconnecté avant la fin de la saisie.</dd>" +
+      "</dl>" +
+      "<p><em>(En arrière-plan, la voix posée d'Isabelle : « Demande-lui aussi comment obtenir ce numéro de sécurité sociale dont tout le monde parle. » Puis Marie : « Et pourquoi faut-il payer pour regarder des séries avec des dragons dans une boîte lumineuse ? »)</em></p>" +
+      "<p class=\"doc-foot\"><strong>Chef de service :</strong> « Dites-leur que la République française va faire de son mieux. Et dites au docteur Martin qu'elle nous doit plusieurs cafés. » — <strong>Agent :</strong> « Et madame ? Si jamais vous retrouvez un citoyen gallo-romain, prévenez-nous avant de téléphoner. »</p>"
   }
 };
