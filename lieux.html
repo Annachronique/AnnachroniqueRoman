@@ -70,15 +70,15 @@
       }
     }
 
-    /* Cadre de la carte : Cuir chamoisé chaud & reliefs */
+     /* Cadre de la carte : Cuir chamoisé chaud & reliefs */
     .map-card-wrapper {
       background: linear-gradient(145deg, #dfc8a5 0%, #cfb38b 100%);
       border: 1px solid #9e733b;
       border-radius: 14px;
-      padding: 1.1rem;
-      box-shadow: 0 18px 45px rgba(50, 27, 8, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      padding: 1.4rem;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 18px 45px rgba(50, 27, 8, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
     .map-frame-box {
       width: 100%;
@@ -95,6 +95,43 @@
       display: block;
     }
 
+    /* Vue photo à la place de la carte */
+    .map-photo-view[hidden] {
+      display: none;
+    }
+    .map-photo-view img {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+    .map-back-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      background: rgba(23, 13, 6, 0.85);
+      color: #f4ead4;
+      border: 1px solid #d4a366;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .map-back-btn:hover {
+      background: #73370a;
+      transform: translateY(-1px);
+    }
+    
     /* Système anti-spoiler */
     .spoiler-lock-layer {
       display: none;
@@ -276,6 +313,11 @@
 
           <!-- Affichage du SVG injecté -->
           <div class="map-frame-box" id="mapSvgContainer"></div>
+		  <!-- Vue image du lieu (remplace la carte au clic) -->
+          <div class="map-frame-box map-photo-view" id="mapPhotoView" hidden>
+            <button type="button" class="map-back-btn" id="btnBackToMap">← Carte</button>
+            <img id="mapPhotoImg" src="" alt="">
+          </div>
 
         </div>
 
@@ -433,14 +475,14 @@
               tag: "Commanderie & Terres de pierre",
               history: "Fief réputé pour ses carrières de calcaire et ses forêts giboyeuses.",
               roman: "Propriété de Dame Isabelle. Maxime y passe des semaines pour renforcer la maison forte et superviser les chantiers.",
-              img: ""
+              img: ["assets/scenes/paussac.jpg", "assets/scenes/chateaupaussac.jpg"]
             },
             'bourdeilles': {
               name: "Forteresse de Bourdeilles",
               tag: "Baronnie du Périgord",
               history: "L'une des quatre grandes baronnies du Périgord, sentinelle féodale dominant la rivière.",
               roman: "Le fief du redoutable Baron Géraud. Maxime y conçoit un trébuchet à contrepoids pour acheter la paix et des renforts.",
-              img: ""
+              img: "assets/scenes/Bourdeilles.jpg"
             },
             'bergerie': {
               name: "La Bergerie de Jean (Cercles)",
@@ -560,7 +602,7 @@
               tag: "Carrefour du Limousin",
               history: "Cité puissante réputée pour ses orfèvres et l'abbaye Saint-Martial.",
               roman: "Maxime souffle à un artisan local l'idée de l'émail champlevé sur cuivre, faisant de lui sans le savoir le pionnier de l'émail limousin.",
-              img: ""
+              img: "assets/scenes/Tulles.jpg"
             },
             'h-souterraine': {
               name: "La Souterraine",
@@ -747,18 +789,39 @@
       const placeImg = document.getElementById('placeImg');
 
       // 3. SÉLECTION D'UN LIEU
-      function selectPlace(placeKey) {
+      const mapPhotoView = document.getElementById('mapPhotoView');
+      const mapPhotoImg = document.getElementById('mapPhotoImg');
+      const btnBackToMap = document.getElementById('btnBackToMap');
+
+      function selectPlace(placeKey, showPhoto = false) {
         const mapData = MAPS_DATA[currentMapKey];
         if (!mapData || !mapData.places[placeKey]) return;
-
         const p = mapData.places[placeKey];
+
         placeTag.textContent = p.tag;
         placeName.textContent = p.name;
         placeHistory.textContent = p.history;
         placeRoman.textContent = p.roman;
 
-        if (p.img && p.img.trim() !== '') {
-          placeImg.src = p.img;
+        const imgs = Array.isArray(p.img)
+          ? p.img.filter(s => s && s.trim() !== '')
+          : (p.img && p.img.trim() !== '' ? [p.img.trim()] : []);
+
+        // Image 1 : à gauche à la place de la carte (au clic sur un point)
+        if (showPhoto && imgs.length > 0) {
+          mapPhotoImg.src = imgs.at(0);
+          mapPhotoImg.alt = p.name;
+          mapContainer.hidden = true;
+          mapPhotoView.hidden = false;
+        } else if (showPhoto) {
+          mapPhotoView.hidden = true;
+          mapContainer.hidden = false;
+        }
+
+        // Image 2 : à droite sous la description (si 2 images)
+        if (imgs.length >= 2) {
+          placeImg.src = imgs.at(1);
+          placeImg.alt = p.name;
           placeImgHolder.style.display = 'block';
         } else {
           placeImgHolder.style.display = 'none';
@@ -771,12 +834,17 @@
         });
       }
 
+      // Bouton retour à la carte
+      btnBackToMap.addEventListener('click', function () {
+        mapPhotoView.hidden = true;
+        mapContainer.hidden = false;
+      });
+
       // 4. CHARGEMENT D'UNE CARTE
       function loadMap(mapKey) {
         currentMapKey = mapKey;
         const mapData = MAPS_DATA[mapKey];
         const userLevel = getUserTomeLevel();
-
         const isLocked = (mapData.tomeRequired > userLevel) && !manualUnlocked[mapKey];
 
         if (isLocked) {
@@ -787,6 +855,9 @@
           mapCard.classList.remove('is-locked');
         }
 
+        // Toujours réafficher la carte quand on change d'onglet
+        mapPhotoView.hidden = true;
+        mapContainer.hidden = false;
         mapContainer.innerHTML = mapData.svg;
 
         document.querySelectorAll('.map-tab-btn').forEach(btn => {
@@ -797,12 +868,12 @@
         mapContainer.querySelectorAll('.map-point').forEach(pin => {
           pin.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
-            selectPlace(id);
+            selectPlace(id, true);
           });
         });
 
-        const firstPlaceKey = Object.keys(mapData.places);
-        selectPlace(firstPlaceKey);
+       const firstPlaceKey = Object.keys(mapData.places).at(0);
+        selectPlace(firstPlaceKey, false);
       }
 
       // Déverrouillage manuel
