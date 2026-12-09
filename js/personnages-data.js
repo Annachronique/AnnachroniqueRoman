@@ -1615,7 +1615,7 @@ window.PERSONNAGES = [
 "illus": [],
 "radio": [],
 "portrait": ["assets/portraits/marie.jpg",
-["assets/portraits/marieXXI.jpg",4]
+["assets/portraits/marieXXImoto.jpg",4]
 ]
 },
 {
@@ -4241,6 +4241,7 @@ window.PERSONNAGES = [
 "pieces": ["registre-bernat"],
 "illus": [],
 "radio": [],
+"portrait": "assets/portraits/Bernat.jpg",
 },
 {
 "id": "douce",
@@ -4355,7 +4356,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/abel.jpg",
 },
 {
 "id": "elegarde",
@@ -4720,7 +4722,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/lucas.jpg",
 },
 {
 "id": "lachapelle",
@@ -4775,7 +4778,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": ["blog-anne-zozar"],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/lachapelle.jpg",
 },
 {
 "id": "paul-jullian",
@@ -4830,7 +4834,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": ["registre-bernat"],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/paulportrait.jpg",
 },
 {
 "id": "vasseur",
@@ -4885,7 +4890,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/jerome.jpg",
 },
 {
 "id": "matthieu",
@@ -4940,7 +4946,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/p8b.jpg",
 },
 {
 "id": "theo",
@@ -4995,7 +5002,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Théo.jpg",
 },
 {
 "id": "keller",
@@ -5050,7 +5058,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": ["memo-neuf-chronos"],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/Keller.jpg",
 },
 {
 "id": "dumas",
