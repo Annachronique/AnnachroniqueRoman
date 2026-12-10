@@ -437,9 +437,9 @@
                 <circle class="pin" r="8" fill="#b45309"/>
                 <text x="14" y="5">La Faille (Genêts)</text>
               </g>
-              <g class="map-point" data-id="paussac" transform="translate(370, 130)">
+              <g class="map-point" data-id="brantome" transform="translate(370, 130)">
                 <circle class="pin" r="8" fill="#7a3908"/>
-                <text x="14" y="5">Paussac</text>
+                <text x="14" y="5">Brantôme</text>
               </g>
               <g class="map-point" data-id="bourdeilles" transform="translate(480, 160)">
                 <circle class="pin" r="8" fill="#7a3908"/>
@@ -452,6 +452,10 @@
               <g class="map-point" data-id="riberac" transform="translate(80, 310)">
                 <circle class="pin" r="8" fill="#7a3908"/>
                 <text x="14" y="5">Ribérac</text>
+              </g>
+			  <g class="map-point" data-id="paussac" transform="translate(290, 110)">
+                <circle class="pin" r="8" fill="#7a3908"/>
+                <text x="14" y="5">Paussac</text>
               </g>
             </svg>
           `,
@@ -496,6 +500,13 @@
               tag: "Bourg commercial",
               history: "Bourgade marchande dotée d'une place de marché franc très active.",
               roman: "Le vicomte Raoul y rassemble ses mercenaires. Jean-Marc y fait bouillir l'eau avec du thym pour sauver des enfants malades.",
+              img: ""
+            },
+			'brantome': {
+              name: "Abbaye de Brantôme",
+              tag: "Bastion monastique · Vallée de la Dronne",
+              history: "Grande abbaye bénédictine fondée au VIIIe siècle, blottie dans une boucle de la Dronne au pied d'une falaise de tuffeau.",
+              roman: "Jean-Marc et Moreau s'y rendent pour consulter les archives astronomiques de Frère Guillaume, qui confirment les cycles du temps et les mouvements de Raoul.",
               img: ""
             }
           }
@@ -690,9 +701,13 @@
                 <circle class="pin" r="9" fill="#0284c7"/>
                 <text x="14" y="5">Abbatiale Saint-Front</text>
               </g>
-              <g class="map-point" data-id="p-tanneries" transform="translate(370, 230)">
+              <g class="map-point" data-id="p-jullian" transform="translate(370, 240)">
                 <circle class="pin" r="8" fill="#7a3908"/>
-                <text x="14" y="5">Tanneries de l'Isle &amp; Hôtel Jullian</text>
+                <text x="14" y="5">Hôtel Jullian</text>
+              </g>
+			  <g class="map-point" data-id="p-tanneries" transform="translate(415, 260)">
+                <circle class="pin" r="8" fill="#b45309"/>
+                <text x="14" y="5">Les Tanneries</text>
               </g>
               <g class="map-point" data-id="p-hospice" transform="translate(470, 210)">
                 <circle class="pin" r="8" fill="#7a3908"/>
@@ -701,6 +716,10 @@
               <g class="map-point" data-id="p-bassillac" transform="translate(530, 360)">
                 <circle class="pin" r="8" fill="#b45309"/>
                 <text x="-14" y="5" text-anchor="end">Domaine de Bassillac (Sanctuaire)</text>
+              </g>
+			  <g class="map-point" data-id="p-curade" transform="translate(275, 48)">
+                <circle class="pin" r="8" fill="#7a3908"/>
+                <text x="14" y="5">La Curade</text>
               </g>
             </svg>
           `,
@@ -712,12 +731,19 @@
               roman: "Mathilde et son fils Joullan y assistent aux chantiers. C'est sous ces coupoles que sera gravée la célèbre inscription clandestine « ANNE 2023 ».",
               img: ""
             },
+            'p-jullian': {
+              name: "L'Hôtel Jullian",
+              tag: "Fief bourgeois des Jullian · Puy-Saint-Front",
+              history: "Ancien hôtel particulier de Dame Élégarde de Talleyrand, cédé à Mathilde au cœur du bourg marchand.",
+              roman: "Le quartier général de la famille Jullian : Mathilde, Joullan et Bernat y dirigent leurs affaires, jusqu'à ce que Paul Jullian s'emmure dans sa cave en 1892.",
+              img: ["assets/scenes/hoteljoullan.jpg", "assets/scenes/hoteljoullandessus.jpg"]
+            },
             'p-tanneries': {
-              name: "Tanneries de l'Isle & Hôtel Jullian",
-              tag: "Fief bourgeois des Jullian",
-              history: "Bord de rivière abritant les artisans du cuir et les foulons.",
-              roman: "Le cœur économique de Mathilde et de Lily. Grâce aux formules de tannage à l'alun du Carnet, la famille y bâtit sa fortune.",
-              img: ["assets/scenes/hoteljoullan.jpg", "assets/scenes/tanneriejoullan.jpg"]
+              name: "Les Tanneries de l'Isle",
+              tag: "Faubourg de Tournepiche · Bord de l'Isle",
+              history: "Quartier artisanal au bord de la rivière, où les tanneurs brassaient les peaux dans les cuves à l'écart des rues nobles.",
+              roman: "Mathilde y tient ses premiers comptes avant que sa fille Lily et Peyre l'Ancien n'y révolutionnent le tannage à l'alun grâce au Carnet Rose.",
+              img: "assets/scenes/tanneriejoullan.jpg"
             },
             'p-barriere': {
               name: "Château Barrière & Remparts de la Cité",
@@ -746,6 +772,13 @@
               history: "Vaste domaine agricole et viticole à l'est de Périgueux.",
               roman: "La propriété secrète acquise par les Jullian, abritant le sanatorium et la porte hydraulique dissimulant le manuscrit de Pèir.",
               img: "assets/scenes/bassillac.jpg"
+            },
+			'p-curade': {
+              name: "La Curade",
+              tag: "Bastion de Guilhem · Plateau de Champcevinel",
+              history: "Métairie établie sur les hauteurs au nord de Périgueux, sur le plateau de Champcevinel, à mi-chemin vers Bourdeilles.",
+              roman: "Achetée par Mathilde pour son fils Guilhem « l'Acier » et son épouse Marie du Moulin. Fortifiée de fossés, d'une palissade de chêne et d'une tour de pierre, elle sert de refuge à la famille lors du siège de 1182.",
+              img: ""
             }
           }
         }
