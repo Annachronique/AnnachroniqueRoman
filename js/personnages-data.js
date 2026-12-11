@@ -3778,9 +3778,9 @@ window.PERSONNAGES = [
 ],
 "rel": [],
 "pieces": [],
-"illus": [],
+"illus": [["assets/scenes/Guilhem et raimon.jpg","Guilhem et son fils Raymon"]],
 "radio": [],
-"portrait": "assets/portraits/Guilhem.jpg"
+"portrait": ["assets/portraits/Guilhem.jpg", "assets/portraits/guilhemjeune.jpg"]
 },
 {
 "id": "marie-du-moulin",
@@ -4175,7 +4175,7 @@ window.PERSONNAGES = [
 ],
 "rel": [],
 "pieces": [],
-"illus": [
+"illus": [["assets/scenes/Guilhem et raimon.jpg","Guilhem et son fils Raymon"],
   [
     "assets/scenes/guillaumeetraimon.jpg",
     "Départ en croisade, Guillaume et Raimon",
@@ -4528,8 +4528,9 @@ window.PERSONNAGES = [
 ],
 "rel": [],
 "pieces": [],
-"illus": [],
-"radio": []
+"illus": ["assets/scenes/joullan et simon.jpg"],
+"radio": [],
+"portrait": "assets/portraits/chanoinesimon.jpeg"
 },
 {
 "id": "ismael",
@@ -4606,8 +4607,15 @@ window.PERSONNAGES = [
 "pieces": ["rapport-twix", "blog-anne-zozar"],
 "illus": [
 [
-"assets/scenes/interrogatoire.jpg",
+"assets/scenes/Découverte d’une inscription oubliée-2.jpg",
+"Découverte de l'inscription Anne 2023"
+],
+[
+"assets/scenes/interrogatoire.jpeg",
 "Interrogé par les agents Chronos"
+],
+["assets/scenes/presentation julien.jpeg",
+"Arrivée dans l'appartement de Julien et Marie"
 ]
 ],
 "radio": [],
@@ -4665,7 +4673,7 @@ window.PERSONNAGES = [
 ],
 "rel": [],
 "pieces": ["leurre-clara"],
-"illus": [],
+"illus": ["assets/scenes/claraplace.jpg"],
 "radio": [],
 "portrait": "assets/portraits/Clara.jpg"
 },
@@ -5001,7 +5009,7 @@ window.PERSONNAGES = [
 ],
 "rel": [],
 "pieces": [],
-"illus": [],
+"illus": ["assets/scenes/theoattack.jpg"],
 "radio": [],
 "portrait": "assets/portraits/Théo.jpg",
 },
@@ -5114,7 +5122,8 @@ window.PERSONNAGES = [
 "rel": [],
 "pieces": ["memo-neuf-chronos"],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/dumas.jpeg"
 }
 ];
 window.DOCUMENTS = {
