@@ -126,7 +126,7 @@
 
   const OBJETS = [
     /* ---- Inventé ou construit par les voyageurs ---- */
-    { id: 'brouette', name: 'La brouette', cat: 'voyageurs', svg: 'brouette', tome: 2,
+    { id: 'brouette', name: 'La brouette', cat: 'voyageurs', img: 'assets/objets/brouette.jpeg', tome: 2,
       short: "Une caisse en frêne, une roue, deux brancards : un seul homme transporte les pierres de taille.",
       what: "Sur le chantier des fortifications de Paussac, tout se transporte encore à dos d'homme ou sur des civières à deux porteurs. Une seule personne peut désormais faire le travail de deux.",
       book: [["Sidéré par le chantier de Paussac, Maxime conçoit un modèle rudimentaire en frêne, à une roue et deux brancards, qui double instantanément la vitesse de transport des pierres de taille.", 2]],
@@ -136,13 +136,13 @@
       what: "Un tube muni de lentilles qui rapproche ce qui est loin : un pouvoir presque magique en 1135.",
       book: [["Acculé par le vicomte Raoul, Julien propose de fabriquer un tube d'optique. Il fait souffler des lentilles de cristal bombé par un maître verrier du Puy-Saint-Front. L'appareil permet au vicomte d'observer les cratères de la Lune et les satellites de Jupiter.", 1]],
       fact: "Avance de 470 ans : la lunette d'approche est inventée aux Pays-Bas en 1608, et Galilée l'utilise pour observer les lunes de Jupiter en 1610." },
-    { id: 'moulin', name: 'Le grand moulin de la Dronne', cat: 'voyageurs', svg: 'moulin', tome: 1,
+    { id: 'moulin', name: 'Le grand moulin de la Dronne', cat: 'voyageurs', img: 'assets/objets/moulinmaxime.jpg', tome: 1,
       short: "Une roue à aubes optimisée et des engrenages de précision.",
       what: "Une colossale roue à aubes en chêne, aux pales incurvées et inclinées pour capter le maximum de force du courant. L'arbre est couplé à des engrenages en bois graissés au suif : la meule produit deux fois plus de farine en deux fois moins de temps.",
       book: [["Pour soulager la peine des laboureurs et asseoir l'autorité de Dame Isabelle, Maxime conçoit le grand moulin de la Dronne, autour du bief.", 1],
              ["Secret du futur : des capteurs de charge électroniques, issus du matériel du laboratoire, sont cachés dans la charpente pour surveiller la résistance de l'édifice.", 2]],
       fact: "En 1136, le Périgord compte déjà de nombreux moulins à eau, souvent rustiques ; ailleurs, on broie encore le grain à la main. Le moulin rapporte gros au seigneur : c'est la « banalité »." },
-    { id: 'eolienne', name: "L'éolienne du manoir", cat: 'voyageurs', svg: 'eolienne', tome: 1,
+    { id: 'eolienne', name: "L'éolienne du manoir", cat: 'voyageurs', img: 'assets/objets/lunette_approche.jpg', tome: 1,
       short: "Quatre ailes et des soupapes de cuir pour faire monter l'eau.",
       what: "Une roue à quatre ailes, couplée à des soupapes de cuir, qui pompe l'eau courante jusqu'aux étages du manoir.",
       book: [["Maxime pense le mouvement du moulin pour l'associer à une éolienne et amener l'eau courante dans le manoir de Saint-Marcel.", 1]],
@@ -168,7 +168,7 @@
       what: "La technique du champlevé : on creuse des cavités dans le métal pour y fondre de l'émail coloré.",
       book: [["Lors d'une halte à Limoges, Maxime suggère à un artisan d'utiliser le cuivre plutôt que l'or ou l'argent. Pierre le surnomme en plaisantant « le père de l'émail de Limoges ».", 3]],
       fact: "100 % synchrone ! L'émaillerie limousine sur cuivre, l'« Œuvre de Limoges », prend son essor vers 1150." },
-    { id: 'caisses', name: 'Les caisses isothermes', cat: 'voyageurs', svg: 'caisse', tome: 2,
+    { id: 'caisses', name: 'Les caisses isothermes', cat: 'voyageurs', img: 'assets/objets/boitecabecou.jpg', tome: 2,
       short: "Double paroi, feutre humide et évents pour voyager au frais.",
       what: "Des coffres à double paroi, isolés avec du feutre humide et percés d'évents pour régler le courant d'air.",
       book: [["Pour exporter le cabécou vers la chaleur de l'Espagne, Pierre demande à Maxime de concevoir ces caisses.", 2]],
@@ -235,7 +235,7 @@
       fact: "Au XIIe siècle, on paie en deniers d'argent, mais beaucoup d'échanges se font encore en nature." },
 
     /* ---- Objets du Moyen Âge ---- */
-    { id: 'epieu', name: "L'épieu", cat: 'moyenage', svg: 'epieu', dict: 'epieu', tome: 1,
+    { id: 'epieu', name: "L'épieu", cat: 'moyenage', img: 'assets/objets/epieu.jpeg', dict: 'epieu', tome: 1,
       short: "Une lance courte et solide pour la chasse au gros gibier.",
       what: "Un long manche de bois, un fer large en forme de feuille et une traverse juste en dessous.",
       book: [["Raoul le Jeune entraîne Julien dans une chasse sauvage au sanglier.", 1]],
