@@ -3265,7 +3265,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/ademar.jpeg"
 },
 {
 "id": "helie",
@@ -3341,7 +3342,8 @@ window.PERSONNAGES = [
 ],
 "pieces": [],
 "illus": [],
-"radio": []
+"radio": [],
+"portrait": "assets/portraits/helie.jpeg"
 },
 {
   "id": "mathilde",
