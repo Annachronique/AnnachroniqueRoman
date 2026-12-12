@@ -472,10 +472,49 @@
     }
 
     /* Modale zoom adaptée aux pages A5 verticales */
-    #zoom-modal img {
-      max-height: 86vh;
+     /* Fenêtre de zoom plein écran */
+    .zoom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: rgba(15, 10, 6, 0.88);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease;
+    }
+    .zoom-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .zoom-modal figure {
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+      justify-items: center;
+      max-width: 92vw;
+    }
+    .zoom-modal img {
+      max-height: 82vh;
       max-width: 92vw;
       object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    .zoom-modal figcaption {
+      color: #f4ead4;
+      font-size: 0.92rem;
+      font-style: italic;
+      text-align: center;
+    }
+    .zoom-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 81;
     }
 
     /* Frise du destin de l'objet */
@@ -528,8 +567,8 @@
     <!-- ============ 1. L'ARTEFACT & LE STYLO BIC ============ -->
     <section class="container" aria-label="Fiche technique de l'artefact">
       <div class="artefact-hero">
-        <figure class="cover-frame reveal" data-zoom="assets/carnet/couverture-carnet.png" data-caption="Le Carnet Rose « Too Cute to Care » et son stylo BIC 4 couleurs">
-          <img src="assets/carnet/couverture-carnet.png" alt="Cahier à spirale rose fluo avec photo d'un chaton gris dans une basket, inscription Too Cute to Care et stylo BIC 4 couleurs">
+         <figure class="cover-frame reveal" data-zoom="assets/objets/carnet-rose-bic.jpg" data-caption="Le Carnet Rose « Too Cute to Care » et son stylo BIC 4 couleurs">
+          <img src="assets/carnet/carnet rose.jpeg" alt="Cahier à spirale rose fluo avec photo d'un chaton gris dans une basket, inscription Too Cute to Care et stylo BIC 4 couleurs">
           <figcaption class="cover-caption">Artefact original · Cliquer pour agrandir</figcaption>
         </figure>
 
@@ -757,6 +796,80 @@
             "<p class='ink-red-note'>Sécurité : la potasse chaude est corrosive — rincer au vinaigre en cas de brûlure.</p>",
           img: 'assets/carnet/page6.jpg',
           caption: 'Domaine Vert · Protocole technique de saponification (notes du web)'
+        },
+		{
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'Les Simples & Sérum',
+          meta: 'Stylo noir & rouge · Botanique & réhydratation',
+          titre: 'S-E-L, M-I-E-L & plantes médicinales',
+          texte:
+            "<p>La page qui sauve Bernard des fièvres putrides et fonde la pharmacopée des Jullian :</p>" +
+            "<ul>" +
+              "<li><strong>S-E-L + M-I-E-L :</strong> sérum de réhydratation (une cuillère de poudre blanche, une de liquide doré dans l'eau bouillie).</li>" +
+              "<li><strong>Saule blanc :</strong> décoction d'écorce contre fièvre et douleur (aspirine).</li>" +
+              "<li><strong>Millepertuis &amp; Tanaisie :</strong> brûlures, « idées noires » et vers.</li>" +
+            "</ul>" +
+            "<p class='ink-red-note'>Pavot (tête de mort) : « Lait de la fleur » en gouttes très précises — « Une pincée suffit · Attention à l'hypertension ».</p>",
+          img: 'assets/carnet/page7.jpg',
+          caption: 'Domaine Vert · Les Simples et le sérum de réhydratation'
+        },
+        {
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'Anatomie rapide',
+          meta: 'Stylo noir & rouge · Croquis médicaux d’Anne',
+          titre: 'Écorché, cœur & N-E-R-F',
+          texte:
+            "<p>Un écorché musculaire sommaire pour savoir où couper et recoudre, accompagné d'un schéma du système sanguin : <strong>« Cœur = Pompe. Pas de saignée ! »</strong></p>" +
+            "<p>Sous le muscle rouge du bras court un trait blanc annoté <strong>N-E-R-F</strong> (<em>Nervus</em>) — c'est ce croquis qui permet à Mathilde de soigner le bras de Guillaume.</p>",
+          img: 'assets/carnet/page8.jpg',
+          caption: 'Domaine Vert · Écorché rapide, système circulatoire et nerf'
+        },
+        {
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'Urgences',
+          meta: 'Stylo noir & rouge · Traumatologie & brûlures',
+          titre: 'Compression, garrot, sutures & cataplasmes',
+          texte:
+            "<ul>" +
+              "<li><strong>Hémorragies :</strong> points de compression (poing sur l'aine ou sous le bras).</li>" +
+              "<li><strong>Sutures :</strong> point de croix avec l'<strong>aiguille passée au feu</strong>.</li>" +
+              "<li><strong>Brûlures :</strong> cataplasmes stériles (qu'Arnaut lit plus tard à Douce pour soigner les maçons).</li>" +
+            "</ul>" +
+            "<p class='ink-red-note'>Garrot : « Dernier recours, on coupe après. »</p>",
+          img: 'assets/carnet/page9.jpg',
+          caption: 'Domaine Vert · Hémorragies, sutures et cataplasmes stériles'
+        },
+        {
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'La Femme & l’enfant',
+          meta: 'Stylo noir & rouge · Gynécologie & pédiatrie',
+          titre: 'Cycle de 28 jours, naissance & mouvement',
+          texte:
+            "<p>Le calendrier des règles sur <strong>28 jours</strong> (annoté de gouttes de sang, consulté par Mathilde lors de sa grossesse), les schémas de bassins et de fœtus, et les règles vitales de la naissance :</p>" +
+            "<ul>" +
+              "<li><strong>Position :</strong> accroupie ou sur le côté — <em>jamais sur le dos</em>.</li>" +
+              "<li><strong>Délivrance :</strong> <em>ne pas tirer sur le cordon !</em></li>" +
+              "<li><strong>Nourrissons :</strong> contre l'emmaillotage serré — <em>« Laissez-les bouger. Le mouvement crée le muscle… »</em></li>" +
+            "</ul>",
+          img: 'assets/carnet/page10.jpg',
+          caption: 'Domaine Vert · Cycle lunaire, accouchement et nouveau-nés'
+        },
+         {
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'Limites médicales',
+          meta: 'Stylo noir, rouge & plume de Douce · Chirurgie lourde',
+          titre: 'Césarienne & appendicite',
+          texte:
+            "<p>Les actes impossibles sans hôpital moderne : le schéma technique de la césarienne et le protocole de l'appendicite (opération immédiate, antibiotiques, asepsie, anesthésie).</p>" +
+            "<p class='ink-red-note'>Césarienne : « MORT DE LA MÈRE QUASI CERTAINE — SAUVER L'ENFANT ».</p>" +
+            "<p>Dans la marge, un trait de plume nerveux à l'encre brune trahit plus tard la frustration de <strong>Douce</strong> devant ce jargon hors d'atteinte : <em>« Comprendi pas ren ! »</em> (« Je ne comprends rien ! »).</p>",
+          img: 'assets/carnet/page11.jpg',
+          caption: 'Domaine Vert · Les limites infranchissables (annoté par Douce)'
         },
 
         /* --- ZONE 3 : LE DOMAINE NOIR DE MAXIME --- */
