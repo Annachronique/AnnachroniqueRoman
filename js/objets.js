@@ -191,7 +191,8 @@
       book: [["Élise y écrit avec son stylo BIC 4 couleurs ; on l'aperçoit sur la couverture du tome 2, partie 2.", 1],
              ["Avant de partir, Anne le confie en secret à Marguerite la guérisseuse, avec la consigne de le cacher.", 3],
              ["En 1137, Mathilde le sauve de l'incendie de Saint-Marcel : il devient le trésor secret de la dynastie Jullian.", 5]],
-      fact: "Au XIIe siècle, on écrit sur du parchemin, une peau d'animal préparée et très coûteuse. Le papier est encore inconnu en Périgord." },
+      fact: "Au XIIe siècle, on écrit sur du parchemin, une peau d'animal préparée et très coûteuse. Le papier est encore inconnu en Périgord.",
+      link: ["carnet.html", "Feuilleter le carnet secret →"] },
     { id: 'bic', name: 'Le stylo BIC 4 couleurs', cat: 'xxie', svg: 'bic', tome: 1,
       short: "Bleu, rouge, vert, noir : quatre encres dans un seul tube.",
       what: "Le stylo d'Élise, avec lequel elle remplit le Carnet Rose.",
@@ -319,7 +320,9 @@
   function openObj(id) {
     const o = OBJETS.find(x => x.id === id); if (!o) return;
     lastFocus = document.activeElement;
-    const books = (o.book || []).map(b => '<div class="obj-book"' + (b[1] > 1 ? ' data-tome="' + b[1] + '"' : '') + '><p>' + esc(b[0]) + '</p></div>').join('');
+    const books = (o.book || []).map(b => '<div class="obj-book"' + (b.at(1) > 1 ? ' data-tome="' + b.at(1) + '"' : '') + '><p>' + esc(b.at(0)) + '</p></div>').join('');
+    const linkHref = Array.isArray(o.link) ? o.link.at(0) : o.link;
+    const linkText = Array.isArray(o.link) ? (o.link.at(1) || 'Feuilleter le carnet secret →') : 'Feuilleter le carnet secret →';
     body.innerHTML =
       '<div class="obj-modal-visual">' + visual(o) + '</div>' +
       '<div class="obj-modal-text">' +
@@ -328,7 +331,10 @@
         '<h3 class="label">C\'est quoi ?</h3><p>' + esc(o.what) + '</p>' +
         (books ? '<h3 class="label">Dans le roman</h3>' + books : '') +
         '<div class="obj-fact"><h3 class="label">Le savais-tu ?</h3><p>' + esc(o.fact) + '</p></div>' +
-        (o.dict ? '<a class="btn btn-ghost" href="lexique.html#' + o.dict + '">Voir dans le dictionnaire</a>' : '') +
+        '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem">' +
+          (o.dict ? '<a class="btn btn-ghost" href="lexique.html#' + o.dict + '">Voir dans le dictionnaire</a>' : '') +
+          (linkHref ? '<a class="btn" href="' + esc(linkHref) + '">' + esc(linkText) + '</a>' : '') +
+        '</div>' +
       '</div>';
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
