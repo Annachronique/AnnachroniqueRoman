@@ -12,6 +12,39 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/vlog.css">
+  <style>
+    .ep-thumb { position: relative; }
+    .ep-host {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid #f4ead4;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      z-index: 3;
+    }
+    .ep-host img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .ep-host-rec {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #e63946;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 8px #e63946;
+    }
+  </style>
+</head>
 </head>
 <body>
   <main>
@@ -65,6 +98,10 @@
         '<button type="button" class="ep-open" data-ep="' + i + '" aria-label="Regarder l\'épisode ' + e.num + ' : ' + esc(e.title) + '">' +
           '<span class="ep-thumb">' +
             '<img src="' + e.image + '" alt="" style="object-position: ' + (e.position || 'center center') + ';">' +
+            '<span class="ep-host" aria-hidden="true">' +
+              '<img src="assets/portraits/Francois ecole.jpeg" alt="">' +
+              '<span class="ep-host-rec"></span>' +
+            '</span>' +
             '<span class="ep-play" aria-hidden="true"></span>' +
             '<span class="ep-badge label">Épisode ' + e.num + '</span>' +
           '</span>' +
@@ -118,6 +155,11 @@
         });
       });
       window.AnnaChronique.applySpoilers(window.AnnaChronique.getLevel());
+	   const epParam = new URLSearchParams(window.location.search).get('ep');
+      if (epParam) {
+        const idx = V.episodes.findIndex(e => String(e.num) === epParam);
+        if (idx !== -1) document.querySelector('[data-ep="' + idx + '"]')?.click();
+      }
     })();
   </script>
 </body>

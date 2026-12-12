@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sceaux &amp; Blasons — Armorial secret · AnnaChronique</title>
+  <link rel="icon" href="assets/favicon.png">
+  <meta name="description" content="L'armorial d'AnnaChronique : héraldique du XIIe siècle, blasons de France, d'Aquitaine, de Périgueux, des Jullian, des confréries et de l'auteur.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Oswald:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .secret-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px dashed var(--primary);
+      background: rgba(138, 90, 20, 0.1);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Bloc explicatif sur l'héraldique + encart Vlog de François */
+    .heraldry-intro {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 3.5rem;
+    }
+    @media (max-width: 880px) {
+      .heraldry-intro { grid-template-columns: 1fr; }
+    }
+    .heraldry-card {
+      background: linear-gradient(155deg, rgba(250, 243, 227, 0.92), rgba(235, 220, 188, 0.86));
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      padding: 1.8rem 2rem;
+      box-shadow: var(--paper-shadow);
+    }
+    .heraldry-card h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      margin: 0.25rem 0 0.85rem;
+    }
+    .heraldry-card p {
+      margin: 0 0 0.85rem;
+      line-height: 1.7;
+    }
+    .heraldry-card p:last-child { margin-bottom: 0; }
+
+    .vlog-callout {
+      background: #1b120c;
+      color: #f4ead4;
+      border: 1px solid #a87632;
+      border-radius: 14px;
+      padding: 1.65rem;
+      box-shadow: 0 18px 40px rgba(27, 18, 12, 0.28);
+    }
+    .vlog-callout .rec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ff8a8f;
+      margin-bottom: 0.5rem;
+    }
+    .vlog-callout h3 {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      margin: 0 0 0.6rem;
+      color: #e5b454;
+    }
+    .vlog-callout p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #d9c49a;
+      margin: 0 0 1.2rem;
+    }
+
+    /* Grille de l'armorial */
+    .armorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.6rem;
+      margin-top: 1.8rem;
+    }
+    .blason-card {
+      background: color-mix(in srgb, var(--paper-high) 85%, transparent);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--paper-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .blason-visual {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: #0d0a08;
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0; /* 0 au lieu de 0.35rem */
+    }
+
+    .blason-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transform: scale(1.06); /* agrandit de 6 % ; montez à 1.08 ou 1.10 si besoin */
+      transition: transform 0.2s ease;
+    }
+
+    .blason-visual.is-clickable:hover img {
+      transform: scale(1.10); /* léger zoom au survol */
+    }
+
+    .blason-placeholder {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      padding: 1rem;
+    }
+    .blason-placeholder strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .blason-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      margin: 0.15rem 0 0;
+    }
+    .blason-motto {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .blason-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+	.blason-heraldry {
+      margin: 0.45rem 0 0.2rem;
+      padding: 0.55rem 0.75rem;
+      border-left: 3px solid var(--primary);
+      background: rgba(138, 90, 20, 0.07);
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Modale zoom */
+    .zoom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: rgba(15, 10, 6, 0.88);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease;
+    }
+    .zoom-modal.is-open { opacity: 1; pointer-events: auto; }
+    .zoom-modal figure { margin: 0; display: grid; gap: 0.75rem; justify-items: center; max-width: 92vw; }
+    .zoom-modal img { max-height: 82vh; max-width: 92vw; object-fit: contain; border-radius: 8px; }
+    .zoom-modal figcaption { color: #f4ead4; font-size: 0.92rem; font-style: italic; text-align: center; }
+    .zoom-close { position: fixed; top: 1.25rem; right: 1.25rem; z-index: 81; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-hero">
+      <div class="container">
+        <span class="secret-banner">✦ Archive secrète · Découverte depuis l'inventaire</span>
+        <h1 class="reveal">Sceaux &amp; <em>Blasons</em></h1>
+        <p class="lead reveal">
+          Au XII<sup>e</sup> siècle, rares sont ceux qui savent lire. L'image gravée dans la cire ou peinte sur l'écu devient une signature, un cri de ralliement et un passeport social.
+        </p>
+      </div>
+    </header>
+
+    <!-- ============ 1. COMPRENDRE L'HÉRALDIQUE + RENVOI VLOG ============ -->
+    <section class="container" aria-label="Comprendre l'héraldique au XIIe siècle">
+      <div class="heraldry-intro">
+        <article class="heraldry-card reveal">
+          <span class="label gold">Repères historiques</span>
+          <h2>À quoi sert le blason au <em>XII<sup>e</sup> siècle</em> ?</h2>
+          <p>
+            Le XII<sup>e</sup> siècle est précisément l'époque où naît l'<strong>héraldique</strong> en Europe occidentale.
+            Avec l'évolution de l'équipement militaire — notamment le heaume qui recouvre le visage — il devient impossible de reconnaître un seigneur dans la poussière d'une bataille ou d'un tournoi.
+            Peindre des couleurs franches et des figures simples sur le bouclier (l'écu), la bannière et la housse du cheval permet d'identifier immédiatement alliés et adversaires.
+          </p>
+          <p>
+            Très vite, l'emblème quitte le champ de bataille pour devenir <strong>héréditaire</strong> et s'imposer sur la cire des <strong>sceaux</strong> :
+            dans une société où l'écrit reste l'apanage des clercs, apposer son sceau armorié authentifie une charte, un mariage ou un affranchissement.
+            À mesure que les villes et le commerce grandissent, les cités puis les <strong>confréries d'artisans</strong> adoptent à leur tour leurs propres marques pour signer leur travail et affirmer leur protection.
+          </p>
+        </article>
+
+        <aside class="vlog-callout reveal" data-delay="0.1">
+          <span class="rec-tag">● À découvrir sur la chaîne</span>
+          <h3>Le vlog de François : « Lire un blason sans se faire avoir »</h3>
+          <p>
+            Pourquoi dit-on <em>de gueules</em> au lieu de « rouge » ? Qui avait vraiment le droit de porter des armoiries en 1135 ?
+            Retrouvez les analyses de François Dubois sur le Moyen Âge vivant.
+          </p>
+          <!-- Remplacer href="vlog.html" par href="vlog.html#heraldique" quand l'épisode sera créé -->
+          <a class="btn" href="vlog.html">Ouvrir le vlog de François →</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 2. L'ARMORIAL ============ -->
+    <section class="section" style="padding-top: 0;" aria-labelledby="armorial-title">
+      <div class="container">
+        <span class="label gold reveal">Armorial de la saga</span>
+        <h2 id="armorial-title" class="section-title reveal">Six emblèmes à <em>reconnaître</em></h2>
+
+        <div class="armorial-grid" id="armorial-grid"></div>
+		 <!-- Évolution du blason des Jullian -->
+        <article class="blason-card reveal" data-tome="4" style="margin-top: 2rem;">
+          <span class="label crimson">Chronologie · Maison Jullian</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.7rem; margin: 0.25rem 0 0.75rem;">
+            Du chaton au griffon : <em>huit siècles de métamorphose</em>
+          </h3>
+
+          <!-- Remplacez le src par le nom exact de votre image -->
+          <div class="blason-visual is-clickable" style="aspect-ratio: 16 / 9; max-height: 420px;"
+               data-zoom="assets/blasons/evolution-jullian.png"
+               data-caption="Évolution du blason et de la devise des Jullian">
+            <img src="assets/blasons/Évolutionduf.jpg" alt="Évolution des armoiries de la famille Jullian">
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.75rem;">
+            <div style="padding: 0.85rem; border-left: 3px solid var(--primary); background: rgba(138, 90, 20, 0.06); border-radius: 0 8px 8px 0;">
+              <span class="label gold">XII<sup>e</sup>–XIV<sup>e</sup> s. · L'origine</span>
+              <p style="margin: 0.3rem 0 0;"><strong>Un simple chat</strong> · <em>« TOCU TE CARE »</em><br>Un dessin de chaton hérité du Carnet Rose, recopié phonétiquement sans en comprendre le sens [411–412].</p>
+            </div>
+            <div style="padding: 0.85rem; border-left: 3px solid var(--primary); background: rgba(138, 90, 20, 0.06); border-radius: 0 8px 8px 0;">
+              <span class="label gold">XV<sup>e</sup> s. · L'embellissement</span>
+              <p style="margin: 0.3rem 0 0;"><strong>Le lion</strong> · <em>« TOCU TE CARE »</em><br>Par fierté bourgeoise, les descendants commencent par faire passer le modeste chat pour un lion héraldique [411–412].</p>
+            </div>
+            <div style="padding: 0.85rem; border-left: 3px solid var(--primary); background: rgba(138, 90, 20, 0.06); border-radius: 0 8px 8px 0;">
+              <span class="label gold">XVI<sup>e</sup> s. · La robe &amp; le latin</span>
+              <p style="margin: 0.3rem 0 0;"><strong>Le griffon</strong> · <em>« TOTUS CUSTOS CURAE »</em><br>Un aïeul magistrat lui ajoute des ailes, aiguise son bec et invente une traduction latine noble (« toute garde du soin ») [2, 3].</p>
+            </div>
+            <div style="padding: 0.85rem; border-left: 3px solid var(--primary); background: rgba(138, 90, 20, 0.06); border-radius: 0 8px 8px 0;">
+              <span class="label gold">XIX<sup>e</sup> s. · L'Hôtel Jullian</span>
+              <p style="margin: 0.3rem 0 0;"><strong>Le griffon sculpté</strong> · <em>« TU CAUTOR CARE »</em><br>La formule est encore polie sur le fronton en pierre (« toi, gardien attentif »), jusqu'à ce que Paul Jullian retrouve le chat caché dessous [409–410, 412].</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true" aria-label="Blason agrandi">
+    <button type="button" class="pill-btn zoom-close">Fermer</button>
+    <figure><img id="zoom-img" alt=""><figcaption id="zoom-cap"></figcaption></figure>
+  </div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* Remplir img: 'assets/blasons/...' dès que chaque blason est prêt */
+     const BLASONS = [
+        {
+          tag: 'Saint-Marcel & Paussac',
+          tome: 1,
+          title: 'Le blason de Dame Isabelle',
+          motto: '« SAPIENTIA ANTE BELLUM »',
+          heraldry: "Écartelé : au 1 de sable au lion d'or ; au 2 d'azur à la tour d'argent ; au 3 de gueules au filet en bande d'argent ; au 4 de sable à l'épée haute d'argent garnie d'or.",
+          img: 'assets/blasons/blasonisabelle.jpeg',
+          desc: "Le noir (sable) dit le deuil de Guilhem et la patience, le bleu (azur) sa sagesse politique. Le lion rappelle son alliance avec la maison de Périgueux, la tour son fief de Saint-Marcel, et la fine diagonale blanche (le filet d'argent) traduit en héraldique la cicatrice de son visage."
+        },
+        {
+          tag: 'Dynastie · Tome 5',
+          tome: 5,
+          title: 'Le blason des Jullian',
+          motto: '« TOCU TE CARE »',
+          heraldry: "D'azur au chat assis d'argent.",
+          img: 'assets/blasons/blasonjoullan.jpeg',
+          desc: "À l'origine, un simple chat (clin d'œil au chaton du Carnet Rose) et la devise phonétique « TOCU TE CARE ». Au fil des siècles, les descendants gênés par cette origine roturière le font passer pour un lion, puis un magistrat du XVIe siècle lui ajoute des ailes et un bec pour en faire un griffon, en latinisant la devise en « Tu Cautor Care »."
+        },
+        {
+          tag: 'Cité & Bourg',
+          tome: 1,
+          title: 'Le blason de Périgueux',
+          motto: '« FORTITUDO MEA CIVIUM FIDES »',
+          heraldry: "De gueules au château de deux tours pavillonnées d'argent, donjonné du même, maçonné de sable, surmonté d'une fleur de lis d'or.",
+          img: 'assets/blasons/blasonperigueux.jpeg',
+          desc: "Ces armoiries consacrent l'union de la Cité comtale et du bourg marchand du Puy-Saint-Front lors du traité de 1240 : le château d'argent dit la force de la commune, tandis que la fleur de lys d'or scelle son rattachement direct à la couronne de France."
+        },
+        {
+          tag: 'Royaume',
+          tome: 1,
+          title: 'Le blason de France',
+          motto: '« MONTJOIE SAINT-DENIS »',
+          heraldry: "D'azur semé de fleurs de lis d'or (France ancien).",
+          img: 'assets/blasons/blasonfrance.jpeg',
+          desc: "Au XIIe siècle (sous Louis VI et Louis VII), l'écu royal ne porte pas encore trois fleurs de lys mais un champ bleu entièrement semé de lys d'or — l'emblème protecteur vers lequel Périgueux se tourne pour échapper à la tutelle anglo-aquitaine."
+        },
+        {
+          tag: 'Duché',
+          tome: 1,
+          title: "Le blason d'Aquitaine",
+          motto: '« GUYENNE · AQUITAINE »',
+          heraldry: "De gueules au léopard d'or, armé et lampassé d'azur.",
+          img: 'assets/blasons/blason aquitaine.jpeg',
+          desc: "Avant de devenir le célèbre léopard d'or sur fond rouge (issu des armes des Plantagenêts et de Guyenne), l'emblème des tout premiers ducs poitevins au début du XIIe siècle était d'abord un lion rouge sur fond blanc — le sang fier d'Aliénor et de Pétronille."
+        },
+        {
+          tag: 'Métiers & Guildes',
+          tome: 1,
+          title: 'Tanneurs & confréries',
+          motto: "« ARTISANS DE L'ISLE »",
+          heraldry: "De sable à deux couteaux à écharner d'argent emmanchés d'or passés en sautoir, accompagnés en chef d'une peau de cuir d'or.",
+          img: 'assets/blasons/blasontanneurs.jpeg',
+          desc: "Au XIIe siècle, les corporations n'ont pas encore d'armoiries enregistrées par la royauté : les tanneurs, forgerons et drapiers défilent sous des bannières figurant leurs outils de métier ou leur saint patron pour garantir la qualité de leur ouvrage."
+        },
+        {
+          tag: "Clin d'œil · L'auteur",
+          tome: 1,
+          title: 'Le blason de Nicolas Constant',
+          motto: '« SOLLEN · KÖNNEN · WOLLEN »',
+          heraldry: "De sinople à la tour d'argent, barrée de gueules, accolée d'un rosier fleuri du même boutonné d'or.",
+          img: 'assets/blasons/blasonnicolas.jpeg',
+          desc: "Un hommage personnel à la Lorraine natale de l'auteur : le vert profond des forêts, la tour blanche barrée de rouge et la rose grimpante, accompagnés de la devise « Devoir · Pouvoir · Vouloir »."
+        }
+      ];
+
+      const grid = document.getElementById('armorial-grid');
+      grid.innerHTML = BLASONS.map(function (b) {
+        const tomeAttr = b.tome > 1 ? ' data-tome="' + b.tome + '"' : '';
+        const visual = b.img
+          ? '<div class="blason-visual is-clickable" data-zoom="' + b.img + '" data-caption="' + b.title + '"><img src="' + b.img + '" alt="' + b.title + '"></div>'
+          : '<div class="blason-visual"><div class="blason-placeholder"><strong>Blason en préparation</strong><span>À illustrer dans assets/blasons/</span></div></div>';
+        const heraldryHtml = b.heraldry
+          ? '<blockquote class="blason-heraldry">' + b.heraldry + '</blockquote>'
+          : '';
+
+        return '<article class="blason-card"' + tomeAttr + '>' +
+          visual +
+          '<div>' +
+            '<span class="label gold">' + b.tag + '</span>' +
+            '<h3>' + b.title + '</h3>' +
+            '<span class="blason-motto">' + b.motto + '</span>' +
+          '</div>' +
+          heraldryHtml +
+          '<p>' + b.desc + '</p>' +
+        '</article>';
+      }).join('');
+
+      if (window.AnnaChronique && window.AnnaChronique.applySpoilers) {
+        window.AnnaChronique.applySpoilers(window.AnnaChronique.getLevel());
+      }
+
+      /* Zoom modal */
+      const zm = document.getElementById('zoom-modal');
+      if (zm) {
+        const closeZoom = function () { zm.classList.remove('is-open'); document.body.style.overflow = ''; };
+        document.addEventListener('click', function (e) {
+          const z = e.target.closest('[data-zoom]');
+          if (z && !z.closest('.is-spoiler')) {
+            document.getElementById('zoom-img').src = z.dataset.zoom;
+            document.getElementById('zoom-img').alt = z.dataset.caption || '';
+            document.getElementById('zoom-cap').textContent = z.dataset.caption || '';
+            zm.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            zm.querySelector('.zoom-close').focus();
+          }
+        });
+        zm.addEventListener('click', function (e) { if (e.target === zm) closeZoom(); });
+        zm.querySelector('.zoom-close').addEventListener('click', closeZoom);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && zm.classList.contains('is-open')) closeZoom();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
