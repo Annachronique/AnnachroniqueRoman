@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Carnet Rose — Archive secrète · AnnaChronique</title>
+  <link rel="icon" href="assets/favicon.png">
+  <meta name="description" content="L'artefact clandestin d'Élise et Anne Dubois : cahier A5 Too Cute to Care, contenu page par page et destin de la relique.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Oswald:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* ================= ESTHÉTIQUE DE L'ARTEFACT ================= */
+    .secret-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px dashed #d9468f;
+      background: rgba(217, 70, 143, 0.1);
+      color: #a81862;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .artefact-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2.2rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+    @media (max-width: 880px) {
+      .artefact-hero { grid-template-columns: 1fr; }
+    }
+
+    .cover-frame {
+      position: relative;
+      padding: 0.85rem;
+      background: #1b120c;
+      border: 1px solid #d9468f;
+      border-radius: 14px;
+      box-shadow: 0 18px 45px rgba(30, 14, 20, 0.35), 0 0 28px rgba(217, 70, 143, 0.18);
+      cursor: zoom-in;
+    }
+    .cover-frame img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+    .cover-caption {
+      margin-top: 0.7rem;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: #e6c6d6;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-card {
+      background: linear-gradient(155deg, rgba(250, 243, 227, 0.9), rgba(235, 220, 188, 0.85));
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      padding: 1.8rem;
+      box-shadow: var(--paper-shadow);
+    }
+    .spec-list {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.65rem 1.2rem;
+      margin: 1rem 0 1.4rem;
+      font-size: 0.95rem;
+    }
+    .spec-list dt {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      padding-top: 0.15rem;
+    }
+    .spec-list dd { margin: 0; color: var(--on-surface); }
+
+    /* Jauges d'encre du BIC 4 couleurs */
+    .bic-box {
+      padding-top: 1.1rem;
+      border-top: 1px dashed var(--outline);
+    }
+    .bic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem 1.2rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 520px) {
+      .bic-grid { grid-template-columns: 1fr; }
+    }
+    .ink-item { font-size: 0.85rem; }
+    .ink-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      margin-bottom: 0.25rem;
+    }
+    .ink-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(42, 33, 24, 0.12);
+      overflow: hidden;
+    }
+    .ink-fill { height: 100%; border-radius: 999px; }
+    .ink-blue { background: #1d4ed8; width: 40%; }
+    .ink-black { background: #1f2937; width: 80%; }
+    .ink-red { background: #dc2626; width: 10%; }
+    .ink-green { background: #15803d; width: 90%; }
+
+    /* ================= ACCÈS RAPIDE PAR ZONE ================= */
+    .notebook-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      justify-content: center;
+    }
+    .nb-tab {
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--outline);
+      background: var(--paper-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nb-tab:hover {
+      border-color: #d9468f;
+      transform: translateY(-2px);
+    }
+    .nb-tab.is-active {
+      background: #23161b;
+      color: #fdf2f8;
+      border-color: #f472b6;
+      box-shadow: 0 8px 20px rgba(35, 22, 27, 0.28);
+    }
+
+    /* ================= CAHIER OUVERT DOUBLE-PAGE À SPIRALES ================= */
+    .spiral-book {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 38px 1fr;
+      background: #23161b;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid #d9468f;
+      box-shadow: 0 24px 55px rgba(25, 12, 18, 0.35), 0 0 30px rgba(217, 70, 143, 0.14);
+    }
+
+    .book-page {
+      position: relative;
+      background-color: #fcfbf7;
+      background-image:
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+      background-size: 100% 26px, 26px 100%;
+      min-height: 520px;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-left {
+      border-radius: 8px 3px 3px 8px;
+      padding: 2rem 2.2rem 1.6rem 4.2rem;
+      background-image:
+        linear-gradient(to right, transparent 48px, rgba(220, 38, 38, 0.34) 48px, rgba(220, 38, 38, 0.34) 50px, transparent 50px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 26px, 26px 100%;
+      box-shadow: inset -12px 0 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .page-right {
+      border-radius: 3px 8px 8px 3px;
+      padding: 1.8rem 2rem 1.6rem 2.2rem;
+      box-shadow: inset 12px 0 22px rgba(15, 23, 42, 0.08);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Colonne centrale : spirales métalliques + trous de perforation */
+    .spiral-spine {
+      position: relative;
+      background: linear-gradient(90deg, #1b1115 0%, #3b262e 50%, #1b1115 100%);
+      overflow: hidden;
+    }
+    .spiral-spine::before {
+      content: "";
+      position: absolute;
+      inset: 14px 2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 8px,
+        #94a3b8 8px 11px,
+        #e2e8f0 11px 14px,
+        #475569 14px 17px,
+        transparent 17px 30px
+      );
+      border-radius: 6px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Petits trous ronds le long des deux bords intérieurs */
+    .page-left::after,
+    .page-right::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      width: 10px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 8px,
+        #332128 8px 17px,
+        transparent 17px 30px
+      );
+      pointer-events: none;
+    }
+    .page-left::after { right: 6px; }
+    .page-right::before { left: 6px; }
+
+    /* Contenu texte de la page de gauche */
+    .page-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #a81862;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.14);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .page-left h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      margin: 0 0 0.4rem;
+      color: #0f172a;
+    }
+    .page-meta-line {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-bottom: 1.15rem;
+    }
+    .page-prose p,
+    .page-prose li {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #1e293b;
+      margin: 0 0 0.7rem;
+    }
+    .page-prose ul {
+      margin: 0.4rem 0 0.85rem;
+      padding-left: 1.25rem;
+    }
+    .ink-red-note {
+      color: #b91c1c !important;
+      font-weight: 600;
+      border-left: 3px solid #dc2626;
+      padding-left: 0.7rem;
+      margin-top: 0.7rem !important;
+    }
+    .zero-circle {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 3px solid #dc2626;
+      border-radius: 50%;
+      font-weight: 800;
+      color: #dc2626;
+      font-size: 1.2rem;
+      margin-right: 0.6rem;
+      vertical-align: middle;
+    }
+    .letter-box {
+      margin-top: 0.6rem;
+      padding: 1rem 1.15rem;
+      background: rgba(254, 249, 235, 0.92);
+      border: 1px dashed #b45309;
+      border-radius: 8px;
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #292524;
+    }
+    .letter-box cite {
+      display: block;
+      margin-top: 0.6rem;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: #9a3412;
+      font-style: normal;
+    }
+
+    .page-folio {
+      margin-top: 1.2rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed rgba(100, 116, 139, 0.3);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Image de la page de droite (format A5 vertical ou paysage) */
+    .a5-frame {
+      margin: 0;
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .a5-frame.is-clickable { cursor: zoom-in; }
+    .a5-frame img {
+      width: 100%;
+      max-height: 490px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid rgba(100, 116, 139, 0.32);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      background: #fff;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .a5-frame.is-clickable:hover img {
+      transform: scale(1.015);
+    }
+    .a5-frame figcaption {
+      font-size: 0.82rem;
+      color: #475569;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .a5-placeholder {
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 148 / 210; /* Proportions exactes A5 */
+      border: 2px dashed rgba(100, 116, 139, 0.4);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.65);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    .a5-placeholder strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a81862;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ================= BOUTONS POUR TOURNER LES PAGES ================= */
+    .book-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.4rem;
+      flex-wrap: wrap;
+    }
+    .turn-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid #d9468f;
+      background: #23161b;
+      color: #fdf2f8;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(35, 22, 27, 0.2);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .turn-btn:hover:not(:disabled) {
+      background: #a81862;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(168, 24, 98, 0.32);
+    }
+    .turn-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: var(--outline);
+    }
+    .page-counter {
+      font-family: var(--font-label);
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--paper-high);
+      border: 1px solid var(--outline);
+    }
+
+    /* Responsive mobile : une colonne + spirale horizontale */
+    @media (max-width: 860px) {
+      .spiral-book {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+      .page-left {
+        border-radius: 8px 8px 2px 2px;
+        padding: 1.5rem 1.25rem 1.5rem 2.2rem;
+        min-height: auto;
+        background-image:
+          linear-gradient(to right, transparent 22px, rgba(220, 38, 38, 0.32) 22px, rgba(220, 38, 38, 0.32) 24px, transparent 24px),
+          linear-gradient(to bottom, rgba(59, 130, 246, 0.14) 1px, transparent 1px),
+          linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 26px, 26px 100%;
+      }
+      .page-left::after, .page-right::before { display: none; }
+      .spiral-spine {
+        height: 26px;
+        background: linear-gradient(180deg, #1b1115 0%, #3b262e 50%, #1b1115 100%);
+      }
+      .spiral-spine::before {
+        inset: 2px 14px;
+        background: repeating-linear-gradient(
+          to right,
+          transparent 0 8px,
+          #94a3b8 8px 11px,
+          #e2e8f0 11px 14px,
+          #475569 14px 17px,
+          transparent 17px 30px
+        );
+      }
+      .page-right {
+        border-radius: 2px 2px 8px 8px;
+        padding: 1.4rem 1.2rem;
+        min-height: auto;
+      }
+    }
+
+    /* Modale zoom adaptée aux pages A5 verticales */
+    #zoom-modal img {
+      max-height: 86vh;
+      max-width: 92vw;
+      object-fit: contain;
+    }
+
+    /* Frise du destin de l'objet */
+    .destiny-timeline {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      border-left: 2px solid var(--primary);
+      padding-left: 1.4rem;
+    }
+    .destiny-step {
+      position: relative;
+      background: color-mix(in srgb, var(--paper-high) 75%, transparent);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+    }
+    .destiny-step::before {
+      content: "";
+      position: absolute;
+      left: -1.85rem;
+      top: 1.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--paper);
+    }
+    .destiny-step h3 {
+      margin: 0.2rem 0 0.4rem;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+    }
+    .destiny-step p { margin: 0; font-size: 0.95rem; color: var(--on-surface-variant); }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-hero">
+      <div class="container">
+        <span class="secret-banner">✦ Archive secrète · Découverte depuis l'inventaire</span>
+        <h1 class="reveal">Le <em>Carnet Rose</em></h1>
+        <p class="lead reveal">
+          Le cahier d'écolière d'Élise devenu livre de survie entre 1135 et 2032.
+          Chaque page mêle l'écriture d'une adolescente, les schémas médicaux d'Anne, les calculs de Maxime et les annotations de la dynastie Jullian.
+        </p>
+      </div>
+    </header>
+
+    <!-- ============ 1. L'ARTEFACT & LE STYLO BIC ============ -->
+    <section class="container" aria-label="Fiche technique de l'artefact">
+      <div class="artefact-hero">
+        <figure class="cover-frame reveal" data-zoom="assets/carnet/couverture-carnet.png" data-caption="Le Carnet Rose « Too Cute to Care » et son stylo BIC 4 couleurs">
+          <img src="assets/carnet/couverture-carnet.png" alt="Cahier à spirale rose fluo avec photo d'un chaton gris dans une basket, inscription Too Cute to Care et stylo BIC 4 couleurs">
+          <figcaption class="cover-caption">Artefact original · Cliquer pour agrandir</figcaption>
+        </figure>
+
+        <div class="spec-card reveal" data-delay="0.1">
+          <span class="label gold">Spécifications de l'objet</span>
+          <h2 class="section-title" style="margin-top:0.3rem">Un grimoire <em>anachronique</em></h2>
+          <dl class="spec-list">
+            <dt>Format</dt>
+            <dd>Petit format A5 (14,8 × 21 cm) à spirale métallique — facile à dissimuler sous une tunique ou dans une besace.</dd>
+            <dt>Couverture</dt>
+            <dd>Plastique souple rose fluo, photo d'un chaton gris aux yeux bleus sortant d'une basket et « runes d'argent » à paillettes : <em>« Too Cute to Care »</em>.</dd>
+            <dt>Papier</dt>
+            <dd>96 pages à carreaux d'une blancheur de neige, fin comme une peau d'oignon mais anti-transparence.</dd>
+            <dt>Le verrou</dt>
+            <dd>Un stylo BIC 4 Couleurs coincé dans la spirale (<em>« Scribere sine atramento »</em>) qui bloque l'ouverture tant qu'on n'abaisse pas un levier.</dd>
+          </dl>
+
+          <div class="bic-box">
+            <span class="label cyan">Jauges d'encre restante (BIC 4 couleurs)</span>
+            <div class="bic-grid">
+              <div class="ink-item">
+                <div class="ink-head"><span>Bleu (Élise &amp; cartes)</span><span>40 %</span></div>
+                <div class="ink-bar"><div class="ink-fill ink-blue"></div></div>
+              </div>
+              <div class="ink-item">
+                <div class="ink-head"><span>Noir (Anne &amp; Maxime)</span><span>80 %</span></div>
+                <div class="ink-bar"><div class="ink-fill ink-black"></div></div>
+              </div>
+              <div class="ink-item">
+                <div class="ink-head"><span>Rouge (Dangers &amp; Zéro)</span><span>10 %</span></div>
+                <div class="ink-bar"><div class="ink-fill ink-red"></div></div>
+              </div>
+              <div class="ink-item">
+                <div class="ink-head"><span>Vert (Annotations)</span><span>90 %</span></div>
+                <div class="ink-bar"><div class="ink-fill ink-green"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. FEUILLETER LE CAHIER À SPIRALE ============ -->
+    <section class="section" style="padding-top: 0;" aria-labelledby="notebook-title">
+      <div class="container">
+        <span class="label gold reveal">Pages numérisées</span>
+        <h2 id="notebook-title" class="section-title reveal">Feuilleter le <em>cahier</em></h2>
+
+        <!-- Accès rapide par chapitre -->
+        <nav class="notebook-tabs" aria-label="Accès rapide aux chapitres du carnet">
+          <button type="button" class="nb-tab is-active" data-zone="zone1">I · École d'Élise</button>
+          <button type="button" class="nb-tab" data-zone="zone2">II · Domaine Vert</button>
+          <button type="button" class="nb-tab" data-zone="zone3">III · Domaine Noir</button>
+          <button type="button" class="nb-tab" data-zone="zone4">IV · Pages des Jullian 🔒</button>
+          <button type="button" class="nb-tab" data-zone="zone5">V · Domaine Bleu &amp; Lettre 🔒</button>
+        </nav>
+
+        <!-- Double-page ouverte : Texte à gauche | Spirales | Image à droite -->
+        <div class="spiral-book" id="spiral-book">
+          <section class="book-page page-left" id="book-left" aria-live="polite"></section>
+          <div class="spiral-spine" aria-hidden="true"></div>
+          <section class="book-page page-right" id="book-right"></section>
+        </div>
+
+        <!-- Boutons pour tourner les pages -->
+        <div class="book-nav">
+          <button type="button" class="turn-btn" id="btn-prev">← Page précédente</button>
+          <span class="page-counter" id="page-counter">1 / 1</span>
+          <button type="button" class="turn-btn" id="btn-next">Page suivante →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. DESTIN DE L'OBJET À TRAVERS LES SIÈCLES ============ -->
+    <section class="section bg-archive" style="padding-top: 2rem;" aria-labelledby="destiny-title">
+      <div class="container">
+        <span class="label gold reveal">Chaîne de transmission</span>
+        <h2 id="destiny-title" class="section-title reveal">Le destin de <em>l'artefact</em></h2>
+
+        <div class="destiny-timeline">
+          <article class="destiny-step" data-tome="3">
+            <span class="label cyan">1136 · Saint-Marcel</span>
+            <h3>Le dépôt secret</h3>
+            <p>Avant de partir vers le portail de Lorraine, Anne confie le Carnet Rose à la guérisseuse Marguerite avec la consigne absolue de le cacher.</p>
+          </article>
+
+          <article class="destiny-step" data-tome="5">
+            <span class="label gold">Novembre 1137 · Les cendres de Saint-Marcel</span>
+            <h3>La transmission à Mathilde</h3>
+            <p>Mortellement blessée lors du sac du village, Marguerite remet le paquet enveloppé de peau de chèvre à Mathilde contre la margelle du puits.</p>
+          </article>
+
+          <article class="destiny-step" data-tome="5">
+            <span class="label gold">1186 – 1206 · Fontevraud &amp; Périgueux</span>
+            <h3>Le stylo scellé &amp; les 3 Codex Jullian</h3>
+            <p>En 1186, Joullan confie le stylo BIC vidé et un tube de plomb à Sœur Beatriz, qui les scelle en avril 1204 dans le gisant d'Aliénor à Fontevraud. En 1206, Douce et Arnaut recopient le savoir sur parchemin (<em>De Secretis Curandi</em>), tandis que Pèir bâtit le caveau hydraulique de Bassillac.</p>
+          </article>
+
+          <article class="destiny-step" data-tome="4">
+            <span class="label crimson">1892 – Mai 2032 · De l'Hôtel Jullian à Fontevraud</span>
+            <h3>La redécouverte</h3>
+            <p>En 1892, Paul Jullian s'emmure dans sa cave avec ses notes. En mai 2032, guidés par le fil d'Ariane de Bernat et l'inscription « ANNE 2023 » à Saint-Front, Ismaël Belkacem et Marie ouvrent le sanctuaire de Bassillac puis le gisant de Fontevraud.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale d'agrandissement des images -->
+  <div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true" aria-label="Image agrandie">
+    <button type="button" class="pill-btn zoom-close">Fermer</button>
+    <figure><img id="zoom-img" alt=""><figcaption id="zoom-cap"></figcaption></figure>
+  </div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         LISTE DES PAGES DU CARNET
+         Pour ajouter une nouvelle page, copiez un bloc { ... }, collez-le
+         à la suite et changez le texte + le nom de l'image dans assets/carnet/
+         ===================================================================== */
+      const PAGES_CARNET = [
+        /* --- ZONE 1 : L'ÉCOLE D'ÉLISE --- */
+        {
+          zone: 'zone1',
+          zoneLabel: "Zone I · L'École d'Élise",
+          folio: 'Page 1',
+          meta: "Stylo bleu & feutres · Écriture d'adolescente",
+          titre: 'La famille devant la maison',
+          texte:
+            "<p>Dessin aux feutres de la famille moderne — Anne, Maxime, Élise — devant leur maison du XXI<sup>e</sup> siècle.</p>" +
+            "<p>Pour Mathilde et ses descendants, c'est le seul souvenir visuel des visages de ceux qui ont traversé le temps.</p>",
+          img: 'assets/carnet/page0.jpg',
+          caption: 'Page 1 · Le dessin de la famille devant la maison moderne'
+        },
+        {
+          zone: 'zone1',
+          zoneLabel: "Zone I · L'École d'Élise",
+          folio: 'Page 2',
+          meta: 'Stylo noir & bleu · Écriture soignée d’Anne',
+          titre: 'Lexique Français ↔ Occitan',
+          texte:
+            "<p>Avant même les cours d'Élise, Anne trace cette page proprement pour disposer des mots vitaux dès les premiers échanges à Saint-Marcel.</p>" +
+            "<ul>" +
+              "<li><strong>Maison</strong> / <em>Oustal</em></li>" +
+              "<li><strong>Eau</strong> / <em>Aigue</em></li>" +
+              "<li><strong>Manger</strong> / <em>Manjar</em></li>" +
+              "<li><strong>Feu</strong> / <em>Fuòc</em> · <strong>Douleur</strong> / <em>Dolor</em></li>" +
+            "</ul>",
+          img: 'assets/carnet/page1.jpg',
+          caption: 'Page 2 · Lexique de survie écrit par Anne'
+        },
+        {
+          zone: 'zone1',
+          zoneLabel: "Zone I · L'École d'Élise",
+          folio: 'Page 3',
+          meta: 'Stylo bleu & rouge · Cahier de brouillon d’Élise',
+          titre: 'Cours d’Élise : lettres & zéro',
+          texte:
+            "<p>Élise prépare ses leçons sous les chênes : l'<strong>alphabet complet</strong> (indispensable plus tard à Mathilde pour déchiffrer tout le carnet), quelques mots illustrés, et les <strong>chiffres arabes</strong> de 0 à 9.</p>" +
+            "<p><span class='zero-circle'>0</span><em>« Ils connaissent pas le zéro (les nazes) !! »</em></p>" +
+            "<p>La page porte déjà ses premières ratures et gribouillages de brouillon.</p>",
+          img: 'assets/carnet/page2.jpg',
+          caption: 'Page 3 · Cours d’Élise (alphabet et zéro)'
+        },
+        {
+          zone: 'zone1',
+          zoneLabel: "Zone I · L'École d'Élise",
+          folio: 'Page 4',
+          meta: 'Écritures mêlées · Brouillon & essais de copie',
+          titre: 'Les mots de Mathilde',
+          texte:
+            "<p>Des mots simples écrits en grandes lettres détachées avec de petits croquis pour associer le son, l'image et l'orthographe — dont l'abeille qui permet à Mathilde de déchiffrer le mot <strong>M-I-E-L</strong>.</p>" +
+            "<p>En bas de la feuille, les essais hésitants d'une main qui apprend à former ses premières lettres.</p>",
+          img: 'assets/carnet/page3.jpg',
+          caption: 'Page 4 · Les mots illustrés pour apprendre à lire'
+        },
+
+        /* --- ZONE 2 : LE DOMAINE VERT D'ANNE --- */
+        {
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'Pages 13–15',
+          meta: 'Stylo noir & rouge · Hygiène',
+          titre: "L'ennemi invisible & l'eau",
+          texte:
+            "<p>Dessin de bactéries (« la merde empoisonne l'eau »), recette du <strong>savon</strong> (graisse animale, cendre/potasse et eau) et schéma du <strong>filtre à eau</strong> (sable, charbon, gravier).</p>" +
+            "<p class='ink-red-note'>Bouillir l'eau = tue les monstres.</p>",
+          img: '',
+          caption: 'Pages 13–15 · Savon et filtre à eau'
+        },
+        {
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'Pages 16–25',
+          meta: 'Stylo noir & rouge · Plantes médicinales',
+          titre: 'Les « Simples » & le sérum',
+          texte:
+            "<ul>" +
+              "<li><strong>S-E-L + M-I-E-L (p. 16) :</strong> sérum de réhydratation contre les fièvres putrides.</li>" +
+              "<li><strong>Saule blanc :</strong> décoction d'écorce (aspirine).</li>" +
+              "<li><strong>Millepertuis :</strong> brûlures et « idées noires ».</li>" +
+              "<li><strong>Tanaisie :</strong> chasser les vers.</li>" +
+            "</ul>" +
+            "<p class='ink-red-note'>Pavot (tête de mort) : « Lait de la fleur » en gouttes très précises.</p>",
+          img: '',
+          caption: 'Pages 16–25 · Herbier et posologies'
+        },
+        {
+          zone: 'zone2',
+          zoneLabel: "Zone II · Domaine Vert d'Anne",
+          folio: 'Pages 26–45',
+          meta: 'Stylo noir & rouge · Anatomie & obstétrique',
+          titre: 'N-E-R-F, sutures & naissance',
+          texte:
+            "<p>Écorché musculaire et système sanguin : <strong>Cœur = Pompe. Pas de saignée !</strong> En page 28, le schéma du trait blanc sous le muscle permet à Mathilde de lire <strong>N-E-R-F</strong> pour soigner Guillaume.</p>" +
+            "<p>Accouchement accroupie ou sur le côté (jamais sur le dos, ne pas tirer sur le cordon). En p. 45 : cataplasmes stériles pour les brûlures.</p>" +
+            "<p class='ink-red-note'>Garrot : « Dernier recours, on coupe après. »</p>",
+          img: '',
+          caption: 'Pages 26–45 · Planche anatomique et soins'
+        },
+
+        /* --- ZONE 3 : LE DOMAINE NOIR DE MAXIME --- */
+        {
+          zone: 'zone3',
+          zoneLabel: 'Zone III · Domaine Noir de Maxime',
+          folio: 'Pages 46–55',
+          meta: 'Stylo bleu & noir · Traits tirés à la règle',
+          titre: 'Triangle 3-4-5, poulies & moulins',
+          texte:
+            "<p><strong>Page 46 :</strong> théorème de Pythagore et dessin d'une <strong>corde à 13 nœuds</strong> pour tracer des angles droits parfaits, avec calculs de surface (π = 3,14).</p>" +
+            "<ul>" +
+              "<li><strong>Levier :</strong> F × d = f × D avec schéma du pivot.</li>" +
+              "<li><strong>Mouflage :</strong> 1, 2, 3 poulies — utilisé par Pèir pour son « pont vertical » à Brantôme.</li>" +
+              "<li><strong>Moulins :</strong> roue à aubes et renvoi d'angle.</li>" +
+            "</ul>",
+          img: '',
+          caption: 'Pages 46–55 · Géométrie et mécanique'
+        },
+        {
+          zone: 'zone3',
+          zoneLabel: 'Zone III · Domaine Noir de Maxime',
+          folio: 'Pages 56–65',
+          meta: 'Stylo noir & rouge · Agriculture & chimie',
+          titre: 'Assolement, silos & poudre noire',
+          texte:
+            "<p><strong>Assolement triennal :</strong> Blé / Légumineuses / Jachère ; soc de charrue (<em>versor</em>) qui retourne la terre.</p>" +
+            "<p><strong>Page 62 :</strong> conservation des grains (ventilation, chaux, chats) utilisée par Mathilde avant la Croisade.</p>" +
+            "<p class='ink-red-note'>Poudre noire : Salpêtre (75) + Charbon (15) + Soufre (10) — « DANGEREUX. Ne pas tenter sans purifier le salpêtre. »</p>",
+          img: '',
+          caption: 'Pages 56–65 · Silos et formule interdite'
+        },
+
+        /* --- ZONE 4 : LES PAGES DES JULLIAN (TOME 5) --- */
+        {
+          zone: 'zone4',
+          zoneLabel: 'Zone IV · Pages des Jullian',
+          folio: 'Pages 66–84',
+          meta: 'Encres médiévales & annotations · Lignées Jullian',
+          titre: 'La Mappa Mundi de Périgueux',
+          tome: 5,
+          texte:
+            "<p>Laissées vierges par Anne et Élise, ces pages permettent à Mathilde et ses descendants de prolonger le Carnet :</p>" +
+            "<ul>" +
+              "<li><strong>Mathilde &amp; Joullan :</strong> comptabilité en partie double et calculs de chantier.</li>" +
+              "<li><strong>Pèir :</strong> plans hydrauliques et mécanismes de contrepoids.</li>" +
+              "<li><strong>Arnaut &amp; Douce :</strong> corrections médicales avant la recopie en <em>Codex Jullian</em>.</li>" +
+            "</ul>",
+          img: 'assets/carnet/mappa-mundi-perigueux.png',
+          caption: "Mappa Mundi de Périgueux et de l'Hôtel Jullian"
+        },
+
+        /* --- ZONE 5 : LE DOMAINE BLEU & LA LETTRE (TOME 5) --- */
+        {
+          zone: 'zone5',
+          zoneLabel: 'Zone V · Domaine Bleu & Lettre',
+          folio: 'Pages 84–85',
+          meta: 'Stylo bleu & rouge · Itinéraire & repères',
+          titre: 'Carte de fuite & « Prophéties »',
+          tome: 5,
+          texte:
+            "<p>Les repères de survie du Duché d'Aquitaine jusqu'au portail de Saint-Hilairemont / Soulaucourt, et les avertissements politiques d'Anne :</p>" +
+            "<ul>" +
+              "<li><em>« Aliénor est la patronne »</em></li>" +
+              "<li><em>« 1182 : La Colère du Lion — Ne pas résister »</em></li>" +
+              "<li><em>« 1204 : Trahir les Anglais ce jour-là »</em></li>" +
+              "<li><em>« 1209 : Ne pas aller à Toulouse »</em></li>" +
+            "</ul>",
+          img: 'assets/carnet/carte-fuite.png',
+          caption: 'Pages 84–85 · Grand Itinéraire de Fuite'
+        },
+        {
+          zone: 'zone5',
+          zoneLabel: 'Zone V · Domaine Bleu & Lettre',
+          folio: 'Pages 86–96',
+          meta: 'Stylo bleu & encre pâlie · Dernière page',
+          titre: "La Mappemonde & la lettre d'adieu",
+          tome: 5,
+          texte:
+            "<p>Frontières approximatives du monde et rappels : <em>« Pomme de terre / Tomate = Amérique (pas avant 1492). Sucre = Miel uniquement. »</em></p>" +
+            "<blockquote class='letter-box'>" +
+              "« Marguerite, si tu lis ceci, c'est que nous sommes partis. Ou morts. Je te laisse le cahier… Cache-le. Ce savoir est dangereux. Ils verront du mal là où il n'y a que de la science. »" +
+              "<cite>Dernière page · Signée « Anne, ton amie de 2024 » (découverte par Joullan en 1160)</cite>" +
+            "</blockquote>",
+          img: 'assets/carnet/mappemonde.png',
+          caption: 'Page 86 · Mappemonde annotée par Anne'
+        }
+      ];
+
+      /* ---------- Moteur de pagination du cahier ---------- */
+      let currentIndex = 0;
+      const leftEl = document.getElementById('book-left');
+      const rightEl = document.getElementById('book-right');
+      const counterEl = document.getElementById('page-counter');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const tabs = document.querySelectorAll('.nb-tab');
+
+      function renderPage(index) {
+        currentIndex = Math.max(0, Math.min(index, PAGES_CARNET.length - 1));
+        const p = PAGES_CARNET[currentIndex];
+        const tomeAttr = p.tome ? ' data-tome="' + p.tome + '"' : '';
+
+        leftEl.innerHTML =
+          '<div' + tomeAttr + '>' +
+            '<div class="page-kicker"><span>' + p.zoneLabel + '</span><span>' + p.folio + '</span></div>' +
+            '<h2>' + p.titre + '</h2>' +
+            '<p class="page-meta-line">' + p.meta + '</p>' +
+            '<div class="page-prose">' + p.texte + '</div>' +
+          '</div>' +
+          '<div class="page-folio"><span>Carnet Rose · A5 Seyès</span><span>' + p.folio + '</span></div>';
+
+        if (p.img) {
+          rightEl.innerHTML =
+            '<figure class="a5-frame is-clickable"' + tomeAttr + ' data-zoom="' + p.img + '" data-caption="' + p.caption + '">' +
+              '<img src="' + p.img + '" alt="' + p.caption + '">' +
+              '<figcaption>' + p.caption + ' · Cliquer pour agrandir</figcaption>' +
+            '</figure>';
+        } else {
+          rightEl.innerHTML =
+            '<div class="a5-placeholder"' + tomeAttr + '>' +
+              '<div><strong>Page A5 en préparation</strong>' +
+              '<span>' + p.caption + '</span></div>' +
+            '</div>';
+        }
+
+        counterEl.textContent = (currentIndex + 1) + ' / ' + PAGES_CARNET.length;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === PAGES_CARNET.length - 1;
+
+        tabs.forEach(function (t) {
+          t.classList.toggle('is-active', t.dataset.zone === p.zone);
+        });
+
+        if (window.AnnaChronique && window.AnnaChronique.applySpoilers) {
+          window.AnnaChronique.applySpoilers(window.AnnaChronique.getLevel());
+        }
+      }
+
+      prevBtn.addEventListener('click', function () { renderPage(currentIndex - 1); });
+      nextBtn.addEventListener('click', function () { renderPage(currentIndex + 1); });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const targetIdx = PAGES_CARNET.findIndex(function (p) { return p.zone === tab.dataset.zone; });
+          if (targetIdx !== -1) renderPage(targetIdx);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (document.getElementById('zoom-modal').classList.contains('is-open')) return;
+        if (e.key === 'ArrowLeft' && currentIndex > 0) renderPage(currentIndex - 1);
+        if (e.key === 'ArrowRight' && currentIndex < PAGES_CARNET.length - 1) renderPage(currentIndex + 1);
+      });
+
+      /* ---------- Agrandissement des visuels ---------- */
+      const zm = document.getElementById('zoom-modal');
+      if (zm) {
+        const closeZoom = function () {
+          zm.classList.remove('is-open');
+          document.body.style.overflow = '';
+        };
+        document.addEventListener('click', function (e) {
+          const trigger = e.target.closest('[data-zoom]');
+          if (trigger && !trigger.closest('.is-spoiler')) {
+            document.getElementById('zoom-img').src = trigger.dataset.zoom;
+            document.getElementById('zoom-img').alt = trigger.dataset.caption || '';
+            document.getElementById('zoom-cap').textContent = trigger.dataset.caption || '';
+            zm.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            zm.querySelector('.zoom-close').focus();
+          }
+        });
+        zm.addEventListener('click', function (e) { if (e.target === zm) closeZoom(); });
+        zm.querySelector('.zoom-close').addEventListener('click', closeZoom);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && zm.classList.contains('is-open')) closeZoom();
+        });
+      }
+
+      renderPage(0);
+    })();
+  </script>
+</body>
+</html>
